@@ -1,0 +1,103 @@
+{ config, pkgs, inputs, ... }:
+
+{
+  imports = [ ./hardware-configuration.nix inputs.umbriel.nixosModules.default ];
+
+  # Bootloader & Kernel
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  # Networking
+  networking.hostName = "nixos-btw";
+  networking.networkmanager.enable = true;
+
+  # Time & Locale
+  time.timeZone = "Asia/Kolkata";
+  i18n.defaultLocale = "en_IN";
+
+  # Flakes & Unfree
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+  };
+  nixpkgs.config.allowUnfree = true;
+
+  # Temporary Desktop (GNOME on Wayland) + Browser
+  services.xserver.enable = true;
+  services.xserver.videoDrivers = [ "modesetting" ];
+
+  programs.umbriel.enable = true;
+  # programs.firefox.enable = true;
+
+  # Graphics & NVIDIA RTX 4050 (Open module + PRIME hybrid offload)
+  hardware.graphics.enable = true;
+  hardware.nvidia = {
+    modesetting.enable = false;
+    powerManagement.enable = true;
+    powerManagement.finegrained = false;
+    open = true;
+    # nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    prime = {
+      offload = {
+        enable = true;
+        enableOffloadCmd = true;
+      };
+      intelBusId = "PCI:0:2:0";
+      nvidiaBusId = "PCI:1:0:0";
+    };
+  };
+
+  # Audio (PipeWire)
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+
+  # ASUS laptop daemon & power profiles
+  services.asusd.enable = true;
+  services.power-profiles-daemon.enable = true;
+
+  # User & Fish shell
+  programs.fish.enable = true;
+  users.users.hrittik = {
+    isNormalUser = true;
+    extraGroups = [ "networkmanager" "wheel" "video" "audio" ];
+    shell = pkgs.fish;
+  };
+
+  # Base system packages
+  environment.systemPackages = with pkgs; [
+    git
+    vim
+    nano
+    wget
+    curl
+    kitty
+    fastfetch
+    btop
+    pciutils
+    brightnessctl
+    vscode
+    nitch
+    # Languages & toolchains
+    python3
+    gcc        # C / C++
+    nodejs     # JavaScript / npm
+    jdk        # Java
+    rustc      # Rust
+    cargo
+  ];
+
+  #Localsend
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
+  };
+  system.stateVersion = "26.11";
+}

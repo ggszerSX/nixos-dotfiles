@@ -1,0 +1,25 @@
+# https://docs.noctalia.dev/umbriel/configuration/#include
+[include]
+files = [
+    "seps/keybinds.toml",
+    "seps/rules.toml",
+    "seps/layout.toml",
+    "seps/input.toml",
+    "seps/general.toml",
+    "seps/output.toml",
+    "seps/layer_rules.toml",
+    "seps/overview.toml",
+    "seps/hot-corners.toml",
+    "seps/appearance.toml",
+    "seps/animation.toml",
+    "seps/workspaces.toml"
+    ]
+
+[include.optional]
+files = ["cursor.toml", "noctalia.toml"]
+
+
+[environment]
+#QT_QPA_PLATFORMTHEME = "qt6ct"
+QT_QPA_PLATFORM = "wayland"
+
