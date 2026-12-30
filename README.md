@@ -1,9 +1,19 @@
-```markdown
+- disclaimer: This repo is built entirely with the help of AI.
+- I have created this repo for my private uage. Anyone with the exact same laptop ASUS FX607VUR can clone this. The README doubles as a context prompt for your preferred AI.
+
+- This has many ASUS specific tools like asusctl, fixed suspend issue and wakeup after suspend for asus specifically.
+
+- I am not obligated in any way to keep this repo updated but this can help fellow gaming laptop owners, looking at how I fixed the problems I faced.
+
+##
+
 # nixos-dotfiles
 
 Declarative NixOS configuration and user dotfiles for an **ASUS TUF Gaming F16 (`FX607VU`)**, managed with NixOS Flakes, Home Manager, and out-of-store symlinks (`mkOutOfStoreSymlink`).
 
----
+
+
+
 
 ## 1. System Overview
 
