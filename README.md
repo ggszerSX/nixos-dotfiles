@@ -1,3 +1,8 @@
+Here is a complete, GitHub-ready `README.md` for `ggszerSX/nixos-dotfiles`. It preserves the full technical context from your uploaded summary and appends everything we set up today (the `perfect` tag, `.gitignore` rules, `sonora`, `fastfetch`/`kitty`/`luciole`/`fish` out-of-store symlinks, Fish helper functions, and the blur disable commit).
+
+You can save this directly to `~/nixos-dotfiles/README.md`, then commit and push it.
+
+```markdown
 # nixos-dotfiles
 
 Declarative NixOS configuration and user dotfiles for an **ASUS TUF Gaming F16 (`FX607VU`)**, managed with NixOS Flakes, Home Manager, and out-of-store symlinks (`mkOutOfStoreSymlink`).
@@ -41,3 +46,206 @@ Declarative NixOS configuration and user dotfiles for an **ASUS TUF Gaming F16 (
 git clone [https://github.com/ggszerSX/nixos-dotfiles.git](https://github.com/ggszerSX/nixos-dotfiles.git) ~/nixos-dotfiles
 cd ~/nixos-dotfiles
 sudo nixos-rebuild switch --flake path:/home/hrittik/nixos-dotfiles#nixos-btw
+
+```
+
+### Roll back to the frozen `perfect` baseline
+
+```fish
+cd ~/nixos-dotfiles
+git checkout perfect
+sudo nixos-rebuild switch --flake path:/home/hrittik/nixos-dotfiles#nixos-btw
+
+```
+
+> **Note:** On a new drive/partition layout, copy the newly generated `/etc/nixos/hardware-configuration.nix` into `hosts/nixos-btw/` before rebuilding. Ignored runtime files (Noctalia JSON churn and plugin repos) and app data outside `dotfiles/` (browser profiles, logins, game saves) are not stored in Git.
+
+---
+
+## 4. Fish Shell Helpers (`~/.config/fish/config.fish`)
+
+| Command | Action |
+| --- | --- |
+| `nrs` | Runs `sudo nixos-rebuild switch --flake path:/home/hrittik/nixos-dotfiles#nixos-btw $argv` |
+| `home` | Opens `~/nixos-dotfiles/modules/home.nix` in VS Code |
+| `desktop` | Opens `~/nixos-dotfiles/desktop.nix` in VS Code |
+| `nixconf` | Opens `~/nixos-dotfiles/config.nix` in VS Code |
+| `flakeconf` | Opens `~/nixos-dotfiles/flake.nix` in VS Code |
+| `umbrielconf` | Opens `~/.config/umbriel/config.toml` in VS Code |
+| `fishconf` | Opens `~/.config/fish/config.fish` in VS Code |
+| `noctaliaconf` | Opens `~/.local/state/noctalia/settings.toml` in VS Code |
+| `ff` | Runs `fastfetch` |
+| `noturbo` | Toggles `/sys/devices/system/cpu/intel_pstate/no_turbo` |
+
+Greeting is set to `nitch`, and `LANG` is exported as `en_IN.UTF-8`.
+
+---
+
+## 5. System Suspend & Wake Fixes (`FX607VU`)
+
+* **Custom kernel module:** `fx607_gpe02` via `boot.extraModulePackages = [ fx607Wake ];` and `boot.kernelModules = [ "fx607_gpe02" ];`.
+* **Udev rules (`services.udev.extraRules`):**
+```nix
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0b05", ATTR{power/wakeup}="enabled"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10ec", ATTR{device}=="0xb852", ATTR{d3cold_allowed}="0"
+ACTION=="bind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", TEST=="power/control", ATTR{power/control}="auto"
+ACTION=="bind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", TEST=="power/control", ATTR{power/control}="auto"
+
+```
+
+
+* **Wi-Fi reload around sleep (`rtw89_8852be`):**
+```nix
+powerManagement.powerDownCommands = "${pkgs.kmod}/bin/modprobe -r rtw89_8852be";
+powerManagement.resumeCommands = "${pkgs.kmod}/bin/modprobe rtw89_8852be";
+
+```
+
+
+
+---
+
+## 6. `cardwired` & Kernel 7.4.0 BPF Fix
+
+* **Why `cardwire`:** Replaces `supergfxctl` on NixOS (`asus-linux`) using eBPF LSM hooks instead of unbinding PCI devices.
+* **Kernel 7.4.0 crash:** `cardwire-0.12.3` from `nixpkgs` failed with a BPF verifier error (`access beyond struct mnt_idmap at off 296 size 8`).
+* **Fix:** Added `cardwire.url = "github:OpenGamingCollective/cardwire";` to `flake.nix`, fixed `flake.lock` ownership (`sudo chown $USER:users ~/nixos-dotfiles/flake.lock`), pinned `cardwire` at `af4e61e440d0dbe9884fe6502cc83988126b3793`, and set `experimental_nvidia_block = true`.
+* **Power profile conflict fix:** Set `services.power-profiles-daemon.enable = false;` so it does not race `services.asusd.enable = true` on ACPI `platform_profile`.
+
+---
+
+## 7. RTX 4050 D3cold Runtime Suspend & `umbriel` / Greeter Fixes
+
+### Root Causes Fixed
+
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| Wrong `NVreg_DynamicPowerManagement` | `hardware.nvidia.powerManagement.finegrained = true` hardcodes `0x02` (Turing); Ada Lovelace (RTX 4050) requires `0x03`. | Set `powerManagement.finegrained = false` and write `0x03` via `boot.extraModprobeConfig`. |
+| Xorg holding GPU at D0 | `services.xserver.videoDrivers = [ "nvidia" ]` kept the card active. | Changed to `[ "modesetting" ]`. |
+| `nvidia-drm` framebuffer keeping dGPU awake | `hardware.nvidia.modesetting.enable = true` blocked D3cold. | Set `hardware.nvidia.modesetting.enable = false`. |
+| Card numbering flipped | Disabling `nvidia-drm` modesetting shifted Intel from `card1` → `card2` and NVIDIA to `card1`. | Updated all `WLR_DRM_DEVICES` references to `/dev/dri/card2`. |
+| Noctalia Greeter black screen | Without `WLR_DRM_DEVICES`, greetd probed `card1` (NVIDIA without KMS). | Wrapped greetd session command with `env WLR_DRM_DEVICES=/dev/dri/card2`. Removed duplicate custom `umbrielSession`. |
+
+### Final NVIDIA & Desktop Config Snippets
+
+**`configuration.nix`:**
+
+```nix
+services.xserver.enable = true;
+services.xserver.videoDrivers = [ "modesetting" ];
+
+hardware.graphics.enable = true;
+hardware.nvidia = {
+  modesetting.enable = false;
+  powerManagement.enable = true;
+  powerManagement.finegrained = false;
+  open = true;
+  package = config.boot.kernelPackages.nvidiaPackages.stable;
+  prime = {
+    offload.enable = true;
+    enableOffloadCmd = true;
+    intelBusId = "PCI:0:2:0";
+    nvidiaBusId = "PCI:1:0:0";
+  };
+};
+
+services.asusd.enable = true;
+services.power-profiles-daemon.enable = false;
+
+```
+
+**`desktop.nix`:**
+
+```nix
+boot.extraModprobeConfig = ''
+  options nvidia NVreg_DynamicPowerManagement=0x03
+  options nvidia NVreg_DynamicPowerManagementVideoMemoryThreshold=0
+  options nvidia NVreg_PreserveVideoMemoryAllocations=1
+'';
+
+services.greetd.settings.default_session.command =
+  "env WLR_DRM_DEVICES=/dev/dri/card2 ${inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/noctalia-greeter-session";
+
+systemd.user.services.umbriel.environment = {
+  WLR_DRM_DEVICES = "/dev/dri/card2";
+  __GLX_VENDOR_LIBRARY_NAME = "mesa";
+  __EGL_VENDOR_LIBRARY_FILENAMES = "/run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json";
+  VK_ICD_FILENAMES = "/run/opengl-driver/share/vulkan/icd.d/intel_icd.x86_64.json";
+  LIBVA_DRIVER_NAME = "iHD";
+  DRI_PRIME = "0";
+};
+
+```
+
+**`~/.config/umbriel/config.toml` autostart:**
+
+```toml
+[general]
+autostart = [
+  "sh -c 'dbus-update-activation-environment --systemd --all'",
+  "noctalia",
+  "sh -c 'sleep 5 && rog-control-center &'"
+]
+
+```
+
+*(Known limitation: `rog-control-center` tray icon polls NVML periodically, which can prevent D3cold until upstream PR #384 lands.)*
+
+---
+
+## 8. Changelog — December 30, 2026
+
+* **Noctalia `.gitignore` cleanup:** Added runtime churn and nested plugin repos to `.gitignore` and untracked them from Git (keeping local files intact on disk):
+* `dotfiles/state/noctalia/screen_time.json`
+* `dotfiles/state/noctalia/recently_used.json`
+* `dotfiles/state/noctalia/usage_counts.json`
+* `dotfiles/state/noctalia/plugins/sources/community/repo`
+* `dotfiles/state/noctalia/plugins/sources/official/repo`
+
+
+* **Created frozen `perfect` Git tag:** Committed the working baseline (`"Perfect"` / tag `perfect`, `"Working"`) and pushed it to `origin` as a permanent rollback point.
+* **Installed `sonora`:** Integrated `sonora` via flake input and Home Manager module.
+* **Expanded symlinked configs (`mkOutOfStoreSymlink`):** Added `fastfetch`, `kitty`, `luciole`, and `fish` under `dotfiles/config/` and wired them into `modules/home.nix`. Removed Home Manager's leftover `~/.config/fish.backup` after verifying the symlink.
+* **Updated Fish config:** Cleaned up duplicate `nrs` definition and added helper functions (`home`, `desktop`, `nixconf`, `flakeconf`).
+* **Compositor tweak:** Committed change disabling blur and pushed all commits to `origin/main`.
+
+---
+
+## 9. Verification Checklist
+
+```fish
+# GPU runtime PM (in hybrid mode, after ~10s idle)
+cat /sys/bus/pci/devices/0000:01:00.0/power/control        # → auto
+cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status  # → suspended
+
+# Driver params
+cat /proc/driver/nvidia/params | grep DynamicPower
+# → DynamicPowerManagement: 3
+# → DynamicPowerManagementVideoMemoryThreshold: 0
+
+# Card identity
+cat /sys/class/drm/card1/device/vendor   # → 0x10de (NVIDIA)
+cat /sys/class/drm/card2/device/vendor   # → 0x8086 (Intel)
+
+# Nothing holding dGPU open
+sudo lsof /dev/nvidia* /dev/dri/card1 /dev/dri/renderD129
+
+# cardwire status
+cardwire list   # → ID 0: Intel (DEFAULT), ID 1: NVIDIA (DISCRETE)
+
+# Symlink & git checks
+readlink -f ~/.config/fish ~/.config/fastfetch ~/.config/kitty ~/.config/luciole
+git log --oneline --decorate -n 5
+
+```
+
+```
+
+To commit it:
+```fish
+cd ~/nixos-dotfiles
+git add README.md
+git commit -m "Add README with FX607VU setup and changelog"
+git push
+
+```
