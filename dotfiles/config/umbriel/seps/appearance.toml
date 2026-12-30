@@ -1,6 +1,6 @@
 [appearance]
 prefer_no_csd = true
-border_width = 2.0
+border_width = 1.0
 outer_border_width = 0
 corner_radius = 0
 drag_opacity = 0.75
@@ -14,7 +14,7 @@ button_corner_radius = 10
 buttons = ["maximize", "close"] # "minimise" removed
 
 [appearance.blur]
-enabled = true
+enabled = false
 optimized = false
 passes = 3
 radius = 3
