@@ -56,6 +56,7 @@ in
     unzip
     glib
     polymc
+    jdk25
   ]
 
   
