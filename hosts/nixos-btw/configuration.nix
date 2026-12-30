@@ -85,6 +85,9 @@
     brightnessctl
     vscode
     nitch
+    vesktop
+    
+
     # Languages & toolchains
     python3
     gcc        # C / C++

@@ -1,8 +1,0 @@
-{
-  "Applications": [
-    "/run/current-system/sw/share/applications/cardwire-gui.desktop",
-    "/run/current-system/sw/share/applications/LocalSend.desktop",
-    "/run/current-system/sw/share/applications/com.github.wwmm.easyeffects.desktop",
-    "/run/current-system/sw/share/applications/firefox.desktop"
-  ]
-}

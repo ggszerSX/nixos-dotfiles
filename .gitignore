@@ -1,0 +1,7 @@
+
+# Noctalia runtime churn
+dotfiles/state/noctalia/screen_time.json
+dotfiles/state/noctalia/recently_used.json
+dotfiles/state/noctalia/usage_counts.json
+dotfiles/state/noctalia/plugins/sources/community/repo
+dotfiles/state/noctalia/plugins/sources/official/repo

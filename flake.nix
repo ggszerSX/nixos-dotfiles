@@ -15,6 +15,7 @@
       flake = false;
     };
     cardwire.url = "github:OpenGamingCollective/cardwire";
+    sonora.url = "github:sonorahq/sonora/stable";
   };
 
   outputs = { nixpkgs, home-manager, ... }@inputs:
