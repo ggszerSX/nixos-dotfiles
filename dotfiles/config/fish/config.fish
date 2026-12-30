@@ -55,5 +55,5 @@ function fish_greeting
 end
 
 function nrs --description "Rebuild and switch NixOS dotfiles flake"
-    sudo nixos-rebuild switch --flake path:/home/hrittik/nixos-dotfiles#nixos-btw $argv
+    sudo nixos-rebuild switch --impure --flake path:/home/hrittik/nixos-dotfiles#nixos-btw $argv
 end

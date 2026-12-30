@@ -1,7 +1,8 @@
-
-# Noctalia runtime churn
+hosts/nixos-btw/hardware-configuration.nix
 dotfiles/state/noctalia/screen_time.json
 dotfiles/state/noctalia/recently_used.json
 dotfiles/state/noctalia/usage_counts.json
-dotfiles/state/noctalia/plugins/sources/community/repo
-dotfiles/state/noctalia/plugins/sources/official/repo
+dotfiles/state/noctalia/wallhaven/
+dotfiles/state/noctalia/community-palettes/
+dotfiles/state/noctalia/community-templates/
+dotfiles/state/noctalia/plugins/

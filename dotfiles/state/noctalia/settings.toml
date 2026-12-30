@@ -321,7 +321,7 @@ color = "primary"
 format = "{:%d-%m-%Y}"
 
 [widget.hostname]
-text = "gg@cachyos"
+text = "nixos-btw"
 type = "text"
 
     [widget.hostname.actions]

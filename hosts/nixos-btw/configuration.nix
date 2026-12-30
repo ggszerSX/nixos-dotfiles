@@ -1,7 +1,7 @@
 { config, pkgs, inputs, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix inputs.umbriel.nixosModules.default ];
+  imports = [ /etc/nixos/hardware-configuration.nix inputs.umbriel.nixosModules.default ];
 
   # Bootloader & Kernel
   boot.loader.systemd-boot.enable = true;
