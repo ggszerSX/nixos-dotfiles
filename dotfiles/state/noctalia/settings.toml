@@ -238,10 +238,10 @@ enabled = false
 
 [theme]
 builtin = "Noctalia"
-community_palette = "Gruvbox Material Hard"
+community_palette = "Kitten"
 custom_palette = "Kemuri Hokkaido"
 mode = "dark"
-source = "custom"
+source = "community"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
@@ -267,13 +267,13 @@ transition = []
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/hrittik/Pictures/Wallpapers/women-sky.jpg"
+    path = "/home/hrittik/Pictures/Wallpapers/a_mountain_with_snow_on_it.jpg"
 
     [wallpaper.last]
-    path = "/home/hrittik/Pictures/Wallpapers/women-sky.jpg"
+    path = "/home/hrittik/Pictures/Wallpapers/a_mountain_with_snow_on_it.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/hrittik/Pictures/Wallpapers/women-sky.jpg"
+    path = "/home/hrittik/Pictures/Wallpapers/a_mountain_with_snow_on_it.jpg"
 
     [[wallpaper.favorite]]
     community_palette = "Shien"
@@ -285,6 +285,12 @@ transition_on_startup = true
     custom_palette = "Kemuri Hokkaido"
     palette_source = "custom"
     path = "/home/hrittik/Pictures/Wallpapers/women-sky.jpg"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Kitten"
+    palette_source = "community"
+    path = "/home/hrittik/Pictures/Wallpapers/a_mountain_with_snow_on_it.jpg"
     theme_mode = "dark"
 
 [widget.active_window]

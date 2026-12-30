@@ -27,7 +27,7 @@ function desktop
 end
 
 function nixconf --description "Edit base NixOS config"
-    code ~/nixos-dotfiles/config.nix
+    code ~/nixos-dotfiles/hosts/nixos-btw/configuration.nix
 end
 
 function flakeconf --description "Edit NixOS flake"

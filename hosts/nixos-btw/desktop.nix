@@ -57,6 +57,8 @@ in
     glib
     polymc
     jdk25
+    adw-gtk3
+    nwg-look
   ]
 
   
@@ -68,6 +70,7 @@ in
   environment.etc."gtk-3.0/settings.ini".text = ''
     [Settings]
     gtk-font-name=CaskaydiaCove Nerd Font Propo 10
+    gtk-theme-name=adw-gtk3
   '';
 
   environment.etc."gtk-4.0/settings.ini".text = ''
