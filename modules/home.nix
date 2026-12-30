@@ -6,8 +6,8 @@ let
     "umbriel" = "dotfiles/config/umbriel";
   };
 
-  stateLinks = {
-    "noctalia/settings.toml" = "dotfiles/state/noctalia/settings.toml";
+ stateLinks = {
+    "noctalia" = "dotfiles/state/noctalia";
   };
 in {
   home.stateVersion = "26.11";
