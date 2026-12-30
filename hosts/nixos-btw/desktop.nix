@@ -59,6 +59,7 @@ in
     jdk25
     adw-gtk3
     nwg-look
+    papirus-icon-theme
   ]
 
   

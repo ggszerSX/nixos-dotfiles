@@ -86,7 +86,9 @@
     vscode
     nitch
     vesktop    
-
+    qview
+    mpv
+    obs-studio
     # Languages & toolchains
     python3
     gcc        # C / C++

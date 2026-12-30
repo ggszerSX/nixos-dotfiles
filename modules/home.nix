@@ -37,4 +37,22 @@ in {
   xdg.stateFile = builtins.mapAttrs (_: relPath: {
     source = config.lib.file.mkOutOfStoreSymlink "${repoRoot}/${relPath}";
   }) stateLinks;
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "text/html" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/http" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/https" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/about" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/unknown" = [ "brave-origin.desktop" ];
+
+      "application/pdf" = [ "brave-origin.desktop" ];
+
+      "video/*" = [ "mpv.desktop" ];
+      "audio/*" = [ "mpv.desktop" ];
+
+      "image/*" = [ "com.interversehq.qView.desktop" ];
+    };
+  };  
 }

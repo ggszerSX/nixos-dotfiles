@@ -238,7 +238,7 @@ enabled = false
 
 [theme]
 builtin = "Noctalia"
-community_palette = "Kitten"
+community_palette = "Tokyo Night Moon"
 custom_palette = "Kemuri Hokkaido"
 mode = "dark"
 source = "community"
@@ -267,13 +267,13 @@ transition = []
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/hrittik/Pictures/Wallpapers/a_mountain_with_snow_on_it.jpg"
+    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-5g22q5.png"
 
     [wallpaper.last]
-    path = "/home/hrittik/Pictures/Wallpapers/a_mountain_with_snow_on_it.jpg"
+    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-5g22q5.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/hrittik/Pictures/Wallpapers/a_mountain_with_snow_on_it.jpg"
+    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-5g22q5.png"
 
     [[wallpaper.favorite]]
     community_palette = "Shien"

@@ -4,3 +4,6 @@ calendar_credentials_v1 = true
 [theme_templates]
 applied_builtin_ids = "btop ghostty gtk3 gtk4 kcolorscheme kitty luciole qt umbriel"
 applied_community_ids = "discord dux-icons-standard fastfetch inkscape konsole lazyvim neovim obs papirus-icons prismlauncher sonora vscode"
+
+[wallpaper_panel]
+sort = "date_desc"
