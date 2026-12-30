@@ -1,7 +1,3 @@
-Here is a complete, GitHub-ready `README.md` for `ggszerSX/nixos-dotfiles`. It preserves the full technical context from your uploaded summary and appends everything we set up today (the `perfect` tag, `.gitignore` rules, `sonora`, `fastfetch`/`kitty`/`luciole`/`fish` out-of-store symlinks, Fish helper functions, and the blur disable commit).
-
-You can save this directly to `~/nixos-dotfiles/README.md`, then commit and push it.
-
 ```markdown
 # nixos-dotfiles
 
