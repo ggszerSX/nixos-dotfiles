@@ -1,0 +1,37 @@
+# ==============================================================================
+# Input
+# Enable NumLock for the first physical keyboard; later devices inherit current locks.
+# https://docs.noctalia.dev/umbriel/input/
+#
+# [input]
+#
+[input.keyboard]
+numlock_toggle = true
+
+[input.mouse]
+natural_scroll = false
+left_handed = false
+accel_profile = "flat"
+sensitivity = 0.0
+
+[input.cursor]
+theme = "macOS"
+size = 32
+
+# Touchpad: natural_scroll covers both axes and the three-finger gestures.
+# scroll_factor is per axis (0.1 to 10.0); lower vertical = slower vertical scroll.
+[input.touchpad]
+natural_scroll = true
+scroll_factor = { horizontal = 1.0, vertical = 0.6 }
+
+# Focus can follow the pointer across tiled, floating, and pinned windows.
+#
+# [input.focus]
+# follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses after layout and workspace changes.
+# hover_raises = false # Hover focuses only; clicks and keybinds raise.
+
+# Confine touch input to one display.
+#
+# [input.touch]
+# enabled = true
+# map_to_output = "eDP-1"

@@ -1,0 +1,14 @@
+# ==============================================================================
+# General
+# Optional session examples. XWayland support is enabled by default.
+# https://docs.noctalia.dev/umbriel/configuration/#general
+#
+[general]
+autostart = [
+  "sh -c 'dbus-update-activation-environment --systemd --all'",
+  "noctalia",
+  "sh -c 'sleep 5 && rog-control-center &'"
+]   
+show_cheatsheet = false
+xwayland_native_resolution = true
+xwayland_xsettings = true

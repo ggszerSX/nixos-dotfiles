@@ -3,7 +3,7 @@ let
   repoRoot = "${config.home.homeDirectory}/${repoRelPath}";
 
   configLinks = {
-    "umbriel/config.toml" = "dotfiles/config/umbriel/config.toml";
+    "umbriel" = "dotfiles/config/umbriel";
   };
 
   stateLinks = {

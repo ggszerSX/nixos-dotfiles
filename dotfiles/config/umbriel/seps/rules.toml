@@ -1,0 +1,130 @@
+[[window_rule]]
+blur = true
+blur_optimized = false
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = false
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^org.opengamingcollective.rog-control-center$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^org-springframework-boot-loader-PropertiesLauncher$"
+default_floating = true
+default_floating_size_px = { width = 854, height = 480 }
+
+# Zen Browser, step 1: every Zen window floats by default (dialogs, popups,
+# the Library window and other sub-windows).
+[[window_rule]]
+match.app_id = "^zen$"
+default_floating = true
+
+# Zen Browser, step 2: only the main browser window tiles, at full width.
+# Its title ends with "— Zen Browser" (or is just "Zen Browser"); this must
+# stay after step 1 so it overrides it.
+[[window_rule]]
+match.app_id = "^zen$"
+match.title = '(^|— )Zen Browser( \(Private Browsing\))?$'
+default_floating = false
+default_scrolling_extent = 1.0
+
+# luciole
+[[window_rule]]
+match.app_id = "^dev.noctalia.luciole$"
+default_floating = false
+default_scrolling_extent = 0.667
+
+# Luciole file picker dialogs (opens when another app requests a file via portal)
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]luciole$"
+match.title = "^Open File.*"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+default_position = { x = 0, y = 0, anchor = "center" }
+
+# Luciole image chooser
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]luciole-chooser$"
+match.title = "^Open Image$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+default_position = { x = 0, y = 0, anchor = "center" }   
+
+# brave-origin
+[[window_rule]]
+match.app_id = "^brave-origin$"
+default_floating = false
+default_scrolling_extent = 1.0
+
+# Helium
+[[window_rule]]
+match.app_id = "^helium$"
+default_floating = false
+default_scrolling_extent = 1.0
+
+# Librewolf
+[[window_rule]]
+match.app_id = "^librewolf$"
+default_floating = false
+default_scrolling_extent = 1.0
+
+# vscode
+[[window_rule]]
+match.app_id = "^code$"
+default_floating = false
+default_scrolling_extent = 1.0
+
+# VLC
+[[window_rule]]
+match.app_id = "^vlc$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+# qView
+[[window_rule]]
+match.app_id = "^com.interversehq.qView$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+# default_floating_size_px = { width = 1280, height = 640 }
+
+# PictureinPicture PIP
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+default_pinned = true
+focus_on_activate = false   
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+
+
+
+# # browser popups
+
+# Bitwarden
+[[window_rule]]
+match.title = ".*Bitwarden.*"
+default_floating = true
+default_floating_size = { width = 0.26, height = 0.47 }
+default_position = { x = 0, y = 0, anchor = "center" }
+
+# Firefox Library window (History, Downloads, Bookmarks)
+[[window_rule]]
+match.title = "^Library$"
+default_floating = true
+default_floating_size = { width = 0.55, height = 0.6 }
+default_position = { x = 0, y = 0, anchor = "center" }
