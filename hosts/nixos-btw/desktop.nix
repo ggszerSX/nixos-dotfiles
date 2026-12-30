@@ -30,16 +30,16 @@ let
   # '').overrideAttrs (_: { passthru.providedSessions = [ "umbriel" ]; });
 in
 {
-  imports = [ inputs.noctalia-greeter.nixosModules.default ];
+  # imports = [ inputs.noctalia-greeter.nixosModules.default ];
 
   # services.displayManager.sessionPackages = [ umbrielSession ];
-  services.displayManager.noctalia-greeter = {
-    enable = true;
-    passwordless-sync-users = [ "hrittik" ];
-  };
+  # services.displayManager.noctalia-greeter = {
+  #   enable = true;
+  #   passwordless-sync-users = [ "hrittik" ];
+  # };
   
-  services.greetd.settings.default_session.command =
-    "env WLR_DRM_DEVICES=/dev/dri/card2 ${inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/noctalia-greeter-session";      
+  # services.greetd.settings.default_session.command =
+  #   "env WLR_DRM_DEVICES=/dev/dri/card2 ${inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/noctalia-greeter-session";      
   
 
   nixpkgs.overlays = [ inputs.polymc.overlay ];

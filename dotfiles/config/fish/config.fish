@@ -1,10 +1,8 @@
-#source /usr/share/cachyos-fish-config/cachyos-config.fish
-
-# overwrite greeting
-# potentially disabling fastfetch
-#function fish_greeting
-#    # smth smth
-#end
+if test -z "$WAYLAND_DISPLAY"
+  and test "$XDG_VTNR" = "1"
+  and not pgrep -x umbriel >/dev/null
+  exec umbriel
+end   
 
 function umbrielconf
     code ~/.config/umbriel/config.toml

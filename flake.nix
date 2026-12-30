@@ -9,7 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
-    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
+    # noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
     fx607-wake = {
       url = "github:KermitEmperor/asus-fx607-wake";
       flake = false;

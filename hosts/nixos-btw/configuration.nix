@@ -25,9 +25,9 @@
   nixpkgs.config.allowUnfree = true;
 
   # Temporary Desktop (GNOME on Wayland) + Browser
-  services.xserver.enable = true;
-  services.xserver.videoDrivers = [ "modesetting" ];
-
+  # services.xserver.enable = true;
+  # services.xserver.videoDrivers = [ "modesetting" ];
+  services.getty.autologinUser = "hrittik";   
   programs.umbriel.enable = true;
   # programs.firefox.enable = true;
 
