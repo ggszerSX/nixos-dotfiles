@@ -79,6 +79,11 @@ in
     gtk-font-name=CaskaydiaCove Nerd Font Propo 10
   '';
 
+  environment.etc."xdg/xdg-desktop-portal/umbriel.conf".text = ''
+    [preferred]
+    org.freedesktop.impl.portal.FileChooser=luciole;gtk
+  '';   
+
   fonts.packages =
     (builtins.filter pkgs.lib.isDerivation (builtins.attrValues pkgs.nerd-fonts))
     ++ (with pkgs; [

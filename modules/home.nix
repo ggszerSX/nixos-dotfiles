@@ -53,6 +53,8 @@ in {
       "audio/*" = [ "mpv.desktop" ];
 
       "image/*" = [ "com.interversehq.qView.desktop" ];
+
+      "inode/directory" = [ "dev.noctalia.luciole.desktop" ];   
     };
   };  
 }

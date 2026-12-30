@@ -50,6 +50,9 @@
     };
   };
 
+  hardware.graphics.extraPackages = [ config.boot.kernelPackages.nvidiaPackages.stable ];
+  boot.kernelModules = [ "nvidia_uvm" ];
+
   # Audio (PipeWire)
   security.rtkit.enable = true;
   services.pipewire = {
@@ -71,6 +74,11 @@
     shell = pkgs.fish;
   };
 
+  programs.obs-studio = {
+    enable = true;
+    package = pkgs.obs-studio.override { cudaSupport = true; };
+  };   
+
   # Base system packages
   environment.systemPackages = with pkgs; [
     git
@@ -88,7 +96,6 @@
     vesktop    
     qview
     mpv
-    obs-studio
     # Languages & toolchains
     python3
     gcc        # C / C++
