@@ -1,0 +1,43 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "small",
+    "source": "nixos",
+    "width": 10,
+    "color": {
+      "1": "#cbaa63",
+      "2": "#597885"
+    }
+  },
+  "modules": [
+    "kernel",
+    "shell",
+    "theme",
+    {
+      "type": "command",
+      "key": "CPU",
+      "text": "lscpu | grep 'Model name' | cut -d: -f2 | sed 's/(R)//g; s/(TM)//g; s/(C)//g' | xargs"
+    },
+    {
+      "type": "gpu",
+      "format": "{name}"
+    },
+    "memory"
+  ],
+  "display": {
+    "color": {
+      "keys": "#cbaa7f",
+      "title": "#597885"
+    },
+    "key": {
+      "width": 10
+    },
+    "percent": {
+      "color": {
+        "green": "#9f6e53",
+        "yellow": "#e9c596",
+        "red": "#a64616"
+      }
+    }
+  }
+}

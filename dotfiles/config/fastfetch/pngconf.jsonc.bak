@@ -1,0 +1,34 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "display": {
+    "separator": " ",
+    "color": {
+      "keys": "white",
+      "title": "white"
+    }
+  },
+  "logo": {
+    "source": "~/.config/fastfetch/logo/Rem.png",
+    "type": "kitty-direct",
+    "width": 25,
+    "height": 13,
+    "padding": { "top": 3, "left": 1, "right": 2 }
+},
+  "modules": [
+    { "type": "custom", "format": "" },
+    { "type": "custom", "format": "" },
+    { "type": "custom", "format": "" },
+    { "type": "custom", "key": " ╭─hrittik─╮", "keyColor": "white" },
+    { "type": "custom", "key": " │  usr  │", "keyColor": "white", "text": "hrittik" },
+    { "type": "kernel", "key": " │  ker  │", "keyColor": "white", "format": "{2}" },
+    { "type": "os", "key": " │  os   │", "keyColor": "white", "format": "{3}" },
+    { "type": "wm", "key": " │  wm   │", "keyColor": "white", "format": "{2}" },
+    { "type": "cpu", "key": " │  cpu  │", "keyColor": "white", "format": "{1}" },
+    { "type": "gpu", "key": " │  gpu  │", "keyColor": "white", "format": "{2}" },
+    { "type": "command", "key": " │  ram  │", "keyColor": "white", "text": "free -h | awk '/^Mem:/ {print $3 \"/\" $2}'" },
+    { "type": "command", "key": " │  disk │", "keyColor": "white", "text": "df -h / | awk 'NR==2 {print $3 \"/\" $2 \" (\" $5 \")\"}'" },
+    { "type": "command", "key": " │  pkg  │", "keyColor": "white", "text": "pacman -Q 2>/dev/null | wc -l" },
+    { "type": "custom", "key": " ╰─────────╯", "keyColor": "white" },
+    { "type": "colors", "key": " ", "symbol": "circle" }
+  ]
+}   

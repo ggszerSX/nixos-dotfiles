@@ -4,6 +4,9 @@ let
 
   configLinks = {
     "umbriel" = "dotfiles/config/umbriel";
+    "fastfetch" = "dotfiles/config/fastfetch";
+    "kitty" = "dotfiles/config/kitty";
+    "luciole" = "dotfiles/config/luciole";
   };
 
   stateLinks = {

@@ -1,0 +1,118 @@
+
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+  "logo": {
+    "source": "/home/icy/.config/fastfetch/micro.txt",
+    "padding": {
+      "top": 0,
+      "left": 2,
+      "right": 4
+    },
+    "color": {
+      "1": "#d99b78",
+      "2": "#d4ab7b"
+    }
+  },
+
+  "display": {
+    "separator": "",
+    "color": {
+      "keys": "#d99b78",
+      "title": "#d99b78",
+      "output": "white"
+    },
+    "percent": {
+      "type": 9,
+      "color": {
+        "green": "#d9b6aa",
+        "yellow": "#d9b6aa",
+        "red": "#c97a63"
+      }
+    }
+  },
+
+  "modules": [
+    {
+      "type": "title",
+      "format": "{#38;2;217;155;120}{user-name}{#38;2;201;122;99}@{#38;2;212;171;123}{host-name}{#38;2;217;182;170} ~{#0}"
+    },
+
+    {
+      "type": "os",
+      "key": " ",
+      "format": "{#38;2;212;171;123}  {#38;2;217;155;120}System      {#37} {#37}{name}{#0}"
+    },
+
+    {
+      "type": "kernel",
+      "key": " ",
+      "format": "{#38;2;212;171;123}  {#38;2;217;155;120}Kernel      {#37} {#37}{sysname} {release}{#0}"
+    },
+
+    {
+      "type": "command",
+      "key": " ",
+      "text": "desktop=\"$(ps -eo comm= | grep -im1 -E '^(umbriel|labwc)$' || true)\"; desktop=\"${desktop:-${XDG_CURRENT_DESKTOP:-${XDG_SESSION_DESKTOP:-${DESKTOP_SESSION:-unknown}}}}\"; normalized=\"$(printf '%s' \"$desktop\" | tr '[:upper:]' '[:lower:]')\"; case \"$normalized\" in *umbriel*) printf 'Umbriel' ;; *labwc*) printf 'LabWC' ;; *) printf '%s' \"$desktop\" ;; esac",
+      "format": "{#38;2;212;171;123}󰧨  {#38;2;217;155;120}Desktop     {#37} {#37}{result}{#0}"
+    },
+
+    {
+      "type": "command",
+      "key": " ",
+      "text": "case \"$XDG_SESSION_TYPE\" in wayland) printf 'Wayland' ;; x11) printf 'X11' ;; *) printf '%s' \"$XDG_SESSION_TYPE\" ;; esac",
+      "format": "{#38;2;212;171;123}  {#38;2;217;155;120}Session     {#37} {#37}{result}{#0}"
+    },
+
+    {
+      "type": "shell",
+      "key": " ",
+      "format": "{#38;2;212;171;123}  {#38;2;217;155;120}Shell       {#37} {#37}{process-name}{#0}"
+    },
+
+    {
+      "type": "packages",
+      "key": " ",
+      "format": "{#38;2;212;171;123}󰏖  {#38;2;217;155;120}Packages    {#37} {#37}{all}{#0}"
+    },
+
+    {
+      "type": "memory",
+      "key": " ",
+      "percent": {
+        "type": 9,
+        "green": 79,
+        "yellow": 79
+      },
+      "format": "{#38;2;212;171;123}  {#38;2;217;155;120}Memory      {#37} {#37}{used} / {total} ({percentage}){#0}"
+    },
+
+    {
+      "type": "disk",
+      "key": " ",
+      "folders": [
+        "/"
+      ],
+      "percent": {
+        "type": 9,
+        "green": 79,
+        "yellow": 79
+      },
+      "format": "{#38;2;212;171;123}  {#38;2;217;155;120}Storage     {#37} {#37}{size-used} / {size-total} ({size-percentage}){#38;2;224;183;133} - {filesystem}{#0}"
+    },
+
+    {
+      "type": "command",
+      "key": " ",
+      "text": "model=\"$(sed -n 's/^model name[[:space:]]*:[[:space:]]*//p' /proc/cpuinfo | head -n 1 | sed -E 's/[[:space:]]+i[3579]-.*$//')\"; read -r _ u n s idle io irq softirq steal _ < /proc/stat; idle1=$((idle + io)); total1=$((u + n + s + idle + io + irq + softirq + steal)); sleep 0.2; read -r _ u n s idle io irq softirq steal _ < /proc/stat; idle2=$((idle + io)); total2=$((u + n + s + idle + io + irq + softirq + steal)); dt=$((total2 - total1)); di=$((idle2 - idle1)); usage=0; [ \"$dt\" -gt 0 ] && usage=$(((dt - di) * 100 / dt)); printf '%s ' \"$model\"; if [ \"$usage\" -gt 79 ]; then printf '\\033[37m(\\033[38;2;201;122;99m%s%%\\033[37m)\\033[0m' \"$usage\"; else printf '\\033[37m(\\033[38;2;217;182;170m%s%%\\033[37m)\\033[0m' \"$usage\"; fi",
+      "format": "{#38;2;212;171;123}󰍛  {#38;2;217;155;120}CPU         {#37} {#37}{result}{#0}"
+    },
+
+    {
+      "type": "command",
+      "key": " ",
+      "text": "printf '\\033[38;2;212;171;123m  \\033[38;2;217;155;120m  \\033[38;2;217;182;170m  \\033[38;2;224;183;133m  \\033[38;2;201;122;99m  \\033[37m\\033[0m'",
+      "format": "{#38;2;212;171;123}  {#38;2;217;155;120}Colors      {#37} {result}{#0}"
+    }
+  ]
+}

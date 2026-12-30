@@ -1,0 +1,21 @@
+{
+  "logo": {
+    "color": {
+      "1": "#cbaa7f",
+      "2": "#597885"
+    }
+  },
+  "display": {
+    "color": {
+      "keys": "#cbaa7f",
+      "title": "#597885"
+    },
+    "percent": {
+      "color": {
+        "green": "#9f6e53",
+        "yellow": "#e9c596",
+        "red": "#a64616"
+      }
+    }
+  }
+}
