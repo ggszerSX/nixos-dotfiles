@@ -16,6 +16,10 @@
     };
     cardwire.url = "github:OpenGamingCollective/cardwire";
     sonora.url = "github:sonorahq/sonora/stable";
+    polymc = {
+      url = "github:PolyMC/PolyMC";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { nixpkgs, home-manager, ... }@inputs:

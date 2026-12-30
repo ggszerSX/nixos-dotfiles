@@ -22,8 +22,8 @@ function home --description "Edit Home Manager config"
     code ~/nixos-dotfiles/modules/home.nix
 end
 
-function desktop --description "Edit desktop Nix config"
-    code ~/nixos-dotfiles/desktop.nix
+function desktop
+    code ~/nixos-dotfiles/hosts/nixos-btw/desktop.nix
 end
 
 function nixconf --description "Edit base NixOS config"

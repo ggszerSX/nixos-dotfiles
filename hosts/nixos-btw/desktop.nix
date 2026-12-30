@@ -41,6 +41,9 @@ in
   services.greetd.settings.default_session.command =
     "env WLR_DRM_DEVICES=/dev/dri/card2 ${inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/noctalia-greeter-session";      
   
+
+  nixpkgs.overlays = [ inputs.polymc.overlay ];
+
   environment.systemPackages = with pkgs; [
     noctalia
     kitty
@@ -52,6 +55,7 @@ in
     fd
     unzip
     glib
+    polymc
   ]
 
   
