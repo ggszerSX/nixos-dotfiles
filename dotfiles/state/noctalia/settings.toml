@@ -11,6 +11,7 @@ order = [ "topbar" ]
     center = [ "date", "spacer_3", "clock" ]
     compositor_blur = false
     concave_edge_corners = false
+    enabled = false
     end = [ "tray", "network", "bluetooth", "volume", "brightness", "battery", "notifications" ]
     font_weight = 700
     icon_color = "primary"
@@ -238,7 +239,7 @@ enabled = false
 
 [theme]
 builtin = "Noctalia"
-community_palette = "Tokyo Night Moon"
+community_palette = "Gruvbox Material Hard"
 custom_palette = "Kemuri Hokkaido"
 mode = "dark"
 source = "community"
@@ -267,13 +268,13 @@ transition = []
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-5g22q5.png"
+    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9pd23.png"
 
     [wallpaper.last]
-    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-5g22q5.png"
+    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9pd23.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-5g22q5.png"
+    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9pd23.png"
 
     [[wallpaper.favorite]]
     community_palette = "Shien"

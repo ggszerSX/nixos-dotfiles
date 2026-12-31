@@ -8,6 +8,8 @@ let
     "kitty" = "dotfiles/config/kitty";
     "luciole" = "dotfiles/config/luciole";
     "fish" = "dotfiles/config/fish";
+    "waybar" = "dotfiles/config/waybar";
+    "noctalia" = "dotfiles/config/noctalia";
   };
 
   stateLinks = {

@@ -98,6 +98,8 @@
     vesktop    
     qview
     mpv
+    waybar
+    
     # Languages & toolchains
     python3
     gcc        # C / C++
