@@ -255,3 +255,25 @@ git commit -m "Add README with FX607VU setup and changelog"
 git push
 
 ```
+
+## 10. NVIDIA Driver Loading & nvidia-smi (Root Cause & Fix)
+
+### What broke: 
+- nvidia-smi disappeared and the RTX 4050 fell back to nouveau because services.xserver.videoDrivers was changed to [ "modesetting" ] and later commented out. In NixOS, hardware.nvidia only installs the NVIDIA kernel module and nvidia-smi when "nvidia" is in services.xserver.videoDrivers.
+### What worked:
+- Setting services.xserver.videoDrivers = [ "nvidia" ]; (which works for Wayland without needing Xorg enabled).
+- Keeping open = true; (uses NVIDIA's official open kernel modules with proprietary GSP firmware and CUDA/Vulkan/DLSS libraries—recommended for RTX 40-series).
+- Removing redundant hardware.graphics.extraPackages and boot.kernelModules = [ "nvidia_uvm" ] lines.
+
+## 11. Hybrid GPU D3cold Runtime Suspend (Worked)
+
+- What worked: Enabling modesetting.enable = true;, powerManagement.enable = true;, and powerManagement.finegrained = true; inside hardware.nvidia (alongside your NVreg_DynamicPowerManagement=0x03 modprobe rules in desktop.nix) restored both nvidia-smi and D3cold suspend (suspended in /sys/bus/pci/devices/0000:01:00.0/power/runtime_status).
+
+## 12. Autologin & DRM Card Numbering (What Broke & How to Fix)
+
+### What broke autologin (2 causes):
+1. X11 Display Manager override: Having services.xserver.enable = true; in hosts/nixos-btw/configuration.nix caused NixOS to start LightDM on TTY1, overriding services.getty.autologinUser = "hrittik";.
+2. DRM card node shift: Re-enabling NVIDIA modesetting shifted the Intel iGPU (0000:00:02.0) from /dev/dri/card2 to /dev/dri/card1 (and NVIDIA 0000:01:00.0 to /dev/dri/card0), causing umbriel to fail when looking for the old /dev/dri/card2 path in desktop.nix.
+### Exact final fixes:
+- In hosts/nixos-btw/configuration.nix: Keep services.xserver.enable = true; commented out while keeping services.xserver.videoDrivers = [ "nvidia" ];.
+- In hosts/nixos-btw/desktop.nix: Replace WLR_DRM_DEVICES = "/dev/dri/card2"; with the persistent symlink WLR_DRM_DEVICES = "/dev/dri/by-path/pci-0000:00:02.0-card"; so card numbering swaps never break Wayland again.

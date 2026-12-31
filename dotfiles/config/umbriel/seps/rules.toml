@@ -88,6 +88,12 @@ match.app_id = "^vlc$"
 default_floating = true
 default_floating_size_px = { width = 800, height = 600 }
 
+# mpv
+[[window_rule]]
+match.app_id = "^mpv$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
 # qView
 [[window_rule]]
 match.app_id = "^com.interversehq.qView$"

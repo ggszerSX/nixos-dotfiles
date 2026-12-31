@@ -25,18 +25,20 @@
   nixpkgs.config.allowUnfree = true;
 
   # Temporary Desktop (GNOME on Wayland) + Browser
-  # services.xserver.enable = true;
-  # services.xserver.videoDrivers = [ "modesetting" ];
+
   services.getty.autologinUser = "hrittik";   
   programs.umbriel.enable = true;
   # programs.firefox.enable = true;
 
+  # services.xserver.enable = true;
+  services.xserver.videoDrivers = [ "nvidia" ];
+
   # Graphics & NVIDIA RTX 4050 (Open module + PRIME hybrid offload)
   hardware.graphics.enable = true;
   hardware.nvidia = {
-    modesetting.enable = false;
+    modesetting.enable = true;
     powerManagement.enable = true;
-    powerManagement.finegrained = false;
+    powerManagement.finegrained = true;
     open = true;
     # nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
@@ -50,8 +52,8 @@
     };
   };
 
-  hardware.graphics.extraPackages = [ config.boot.kernelPackages.nvidiaPackages.stable ];
-  boot.kernelModules = [ "nvidia_uvm" ];
+  # hardware.graphics.extraPackages = [ config.boot.kernelPackages.nvidiaPackages.stable ];
+  # boot.kernelModules = [ "nvidia_uvm" ];
 
   # Audio (PipeWire)
   security.rtkit.enable = true;

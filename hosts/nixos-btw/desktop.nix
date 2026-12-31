@@ -126,7 +126,7 @@ in
   powerManagement.resumeCommands = "${pkgs.kmod}/bin/modprobe rtw89_8852be";
 
 systemd.user.services.umbriel.environment = {
-  WLR_DRM_DEVICES = "/dev/dri/card2";
+  WLR_DRM_DEVICES = "/dev/dri/by-path/pci-0000:00:02.0-card";
   __GLX_VENDOR_LIBRARY_NAME = "mesa";
   __EGL_VENDOR_LIBRARY_FILENAMES = "/run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json";
   VK_ICD_FILENAMES = "/run/opengl-driver/share/vulkan/icd.d/intel_icd.x86_64.json";
