@@ -99,6 +99,7 @@
     qview
     mpv
     waybar
+    heroic
     
     # Languages & toolchains
     python3

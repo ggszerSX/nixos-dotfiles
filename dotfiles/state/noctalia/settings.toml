@@ -11,7 +11,6 @@ order = [ "topbar" ]
     center = [ "date", "spacer_3", "clock" ]
     compositor_blur = false
     concave_edge_corners = false
-    enabled = false
     end = [ "tray", "network", "bluetooth", "volume", "brightness", "battery", "notifications" ]
     font_weight = 700
     icon_color = "primary"
@@ -159,8 +158,8 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-00000000000000
 
 [nightlight]
 enabled = true
-temperature_day = 5300
-temperature_night = 5200
+temperature_day = 5000
+temperature_night = 4900
 
 [notification]
 background_opacity = 0.8999999798834324
@@ -239,10 +238,10 @@ enabled = false
 
 [theme]
 builtin = "Noctalia"
-community_palette = "Gruvbox Material Hard"
+community_palette = "Koneko"
 custom_palette = "Kemuri Hokkaido"
 mode = "dark"
-source = "community"
+source = "custom"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
@@ -264,17 +263,17 @@ wallpaper_scheme = "m3-tonal-spot"
 
 [wallpaper]
 directory = "/home/hrittik/Pictures/Wallpapers"
-transition = []
+transition = [ "fade", "golden", "melt", "stripes", "wipe" ]
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9pd23.png"
+    path = "/home/hrittik/Pictures/Wallpapers/women-sky.jpg"
 
     [wallpaper.last]
-    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9pd23.png"
+    path = "/home/hrittik/Pictures/Wallpapers/women-sky.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9pd23.png"
+    path = "/home/hrittik/Pictures/Wallpapers/women-sky.jpg"
 
     [[wallpaper.favorite]]
     community_palette = "Shien"
@@ -292,6 +291,12 @@ transition_on_startup = true
     community_palette = "Kitten"
     palette_source = "community"
     path = "/home/hrittik/Pictures/Wallpapers/a_mountain_with_snow_on_it.jpg"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Tokyo Night Moon"
+    palette_source = "community"
+    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-5g22q5.png"
     theme_mode = "dark"
 
 [widget.active_window]
