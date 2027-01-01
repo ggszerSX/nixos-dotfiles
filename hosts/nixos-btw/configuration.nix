@@ -76,6 +76,22 @@
     shell = pkgs.fish;
   };
 
+    # Steam
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+    gamescopeSession.enable = true;
+    extraCompatPackages = with pkgs; [
+      proton-ge-bin
+    ];
+  };
+
+  # Performance
+  programs.gamemode.enable = true;
+
+  # 32-bit graphics (many older games need this)
+  hardware.graphics.enable32Bit = true;
+
   programs.obs-studio = {
     enable = true;
     package = pkgs.obs-studio.override { cudaSupport = true; };
@@ -100,7 +116,11 @@
     mpv
     waybar
     heroic
-    
+    mangohud
+    lutris
+    protonup-qt
+    aria2
+
     # Languages & toolchains
     python3
     gcc        # C / C++
