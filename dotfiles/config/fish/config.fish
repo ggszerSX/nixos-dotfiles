@@ -4,6 +4,11 @@ if test -z "$WAYLAND_DISPLAY"
   exec umbriel
 end   
 
+function fish_user_key_bindings
+    bind ctrl-left backward-word
+    bind ctrl-right forward-word
+end   
+
 function umbrielconf
     code ~/.config/umbriel/config.toml
 end
