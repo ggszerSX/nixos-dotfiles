@@ -5,4 +5,6 @@ dotfiles/state/noctalia/usage_counts.json
 dotfiles/state/noctalia/wallhaven/
 dotfiles/state/noctalia/community-palettes/
 dotfiles/state/noctalia/community-templates/
-dotfiles/state/noctalia/plugins/
+dotfiles/state/noctalia/plugins/dotfiles/config/kitty/dank-tabs.conf
+dotfiles/config/kitty/dank-theme.conf
+dotfiles/state/noctalia/plugins/sources/
