@@ -2,6 +2,11 @@ schema_version = 1
 
 [browser]
 background_opacity = 1.0
+chooser_directories_first = true
+chooser_hidden_last = false
+chooser_sort_by = "modified"
+chooser_sort_descending = true
+chooser_view_mode = "grid"
 corner_radius_scale = 0.0
 hidden_last = true
 list_icon_size = 40

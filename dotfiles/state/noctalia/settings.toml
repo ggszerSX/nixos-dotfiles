@@ -4,21 +4,39 @@ config_version = 20
 order = [ "topbar" ]
 
     [bar.topbar]
-    border = "on_surface_variant"
+    border = "#444B6A"
     capsule_border_width = 0.0
     capsule_fill = "#000000"
     capsule_padding = 0.0
-    center = [ "date", "spacer_3", "clock" ]
+    center = []
     compositor_blur = false
     concave_edge_corners = false
-    end = [ "tray", "network", "bluetooth", "volume", "brightness", "battery", "notifications" ]
-    font_weight = 700
+    end = [
+        "bar",
+        "tray",
+        "bar",
+        "network",
+        "bar",
+        "brightness",
+        "bar",
+        "volume",
+        "bar",
+        "battery",
+        "bar",
+        "date",
+        "spacer_3",
+        "clock",
+        "notifications",
+        "bluetooth"
+    ]
+    font_weight = 600
     icon_color = "primary"
     margin_ends = 0
     padding = 7
     radius = 0
+    scale = 0.9500000067055225
     shadow = false
-    start = [ "ws_open", "workspaces", "ws_close", "spacer_4", "hostname", "active_window" ]
+    start = [ "ws_open", "workspaces", "bar", "ws_close", "spacer_4", "hostname", "bar", "active_window" ]
     thickness = 24
 
 [battery.device."/org/freedesktop/UPower/devices/mouse_dev_FE_E6_93_34_49_40"]
@@ -233,15 +251,12 @@ time_format = "{:%I:%M}"
     mru = true
     style = "grid"
 
-[system.monitor]
-enabled = false
-
 [theme]
 builtin = "Noctalia"
-community_palette = "Koneko"
+community_palette = "Tokyo Night Moon"
 custom_palette = "Kemuri Hokkaido"
 mode = "dark"
-source = "custom"
+source = "community"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
@@ -267,13 +282,13 @@ transition = [ "fade", "golden", "melt", "stripes", "wipe" ]
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/hrittik/Pictures/Wallpapers/women-sky.jpg"
+    path = "/home/hrittik/Pictures/Wallpapers/1238641-tokyo-night-night.png"
 
     [wallpaper.last]
-    path = "/home/hrittik/Pictures/Wallpapers/women-sky.jpg"
+    path = "/home/hrittik/Pictures/Wallpapers/1238641-tokyo-night-night.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/hrittik/Pictures/Wallpapers/women-sky.jpg"
+    path = "/home/hrittik/Pictures/Wallpapers/1238641-tokyo-night-night.png"
 
     [[wallpaper.favorite]]
     community_palette = "Shien"
@@ -313,17 +328,39 @@ title_scroll = "on_hover"
     left = "nightlight-toggle"
     right = "annotate"
 
+[widget.bar]
+color = "#444B6A"
+interactive = false
+show_glyph = false
+show_tooltip = false
+text = "|"
+type = "text"
+
 [widget.battery]
-show_label = false
+color = "#9ECE6A"
+custom_label = "Bat:"
+show_glyph = false
+
+[widget.bluetooth]
+custom_label = "Bt:"
+enabled = false
+hide_when_no_connected_device = true
+show_glyph = false
+show_label = true
 
 [widget.brightness]
-show_label = false
+color = "#AD8EE6"
+custom_label = "Bri:"
+show_glyph = false
 
 [widget.clock]
+color = "#AD8EE6"
+custom_label = "Time:"
 format = "{:%-I:%M:%S}"
 
 [widget.date]
 color = "primary"
+enabled = false
 format = "{:%d-%m-%Y}"
 
 [widget.hostname]
@@ -334,10 +371,16 @@ type = "text"
     left = "nightlight-toggle"
 
 [widget.network]
-show_label = false
+color = "#7AA2F7"
+custom_label = "Net:"
+show_glyph = false
 show_vpn_label = true
 
+[widget.notifications]
+enabled = false
+
 [widget.spacer_3]
+enabled = false
 length = 10
 type = "spacer"
 
@@ -353,7 +396,9 @@ hide_passive = false
 pinned = [ "ROG Control Center" ]
 
 [widget.volume]
-show_label = false
+color = "#0DB9D7"
+custom_label = "Vol:"
+show_glyph = false
 
 [widget.workspaces]
 change_color_on_hover = false
@@ -363,12 +408,14 @@ style = "minimal"
 
 [widget.ws_close]
 color = "primary_container"
+enabled = false
 interactive = false
 text = "]"
 type = "text"
 
 [widget.ws_open]
 color = "primary_container"
+enabled = false
 interactive = false
 text = "w:["
 type = "text"
