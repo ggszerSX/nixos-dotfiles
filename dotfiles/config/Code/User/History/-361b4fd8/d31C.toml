@@ -1,0 +1,26 @@
+[layout]
+# mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
+mode = "scrolling"
+gap = 0
+extent_presets = [0.333, 0.5, 0.667, 1.0]
+
+[layout.struts]
+left = 0
+right = 0
+top = 0
+bottom = 0
+
+[layout.stacking]
+# drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_underfull_strip = true
+
+[layout.dwindle]
+# preserve_split = false
+
+[layout.master]
+position = "left"
+default_width_fraction = 0.55
+new_on_top = true

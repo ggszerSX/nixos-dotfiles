@@ -29,12 +29,13 @@ order = [ "topbar" ]
         "notifications",
         "bluetooth"
     ]
+    font_family = "JetBrainsMono NFP"
     font_weight = 600
     icon_color = "primary"
     margin_ends = 0
     padding = 7
     radius = 0
-    scale = 0.9500000067055225
+    scale = 1.0500000081956387
     shadow = false
     start = [ "ws_open", "workspaces", "bar", "ws_close", "spacer_4", "hostname", "bar", "active_window" ]
     thickness = 24
@@ -198,6 +199,8 @@ circular_avatar = false
 corner_radius_scale = 0.0
 panel_anchor_bar = "topbar"
 polkit_agent = true
+popup_shadows = false
+screen_time_colorize_icons = true
 screen_time_enabled = true
 settings_expand_all_groups = true
 show_close_buttons = false
@@ -246,16 +249,24 @@ time_format = "{:%I:%M}"
     directory = "/home/hrittik/Pictures/Screenshots"
     skip_annotate_on_copy_save = true
 
+    [shell.shadow]
+    alpha = 0.0
+    direction = "center"
+
     [shell.window_switcher]
     colorize_icons = true
     current_workspace_only = true
     mru = true
     style = "grid"
 
+[system.monitor]
+cpu_poll_seconds = 1
+enabled = false
+
 [theme]
 builtin = "Noctalia"
-community_palette = "Tokyo Night Moon"
-custom_palette = "Kemuri Hokkaido"
+community_palette = "Everforest"
+custom_palette = "Bjork"
 mode = "dark"
 source = "community"
 wallpaper_scheme = "m3-tonal-spot"
@@ -269,7 +280,9 @@ wallpaper_scheme = "m3-tonal-spot"
         "lazyvim",
         "neovim",
         "vscode",
+        "heroiclauncher",
         "prismlauncher",
+        "rofi",
         "fastfetch",
         "obs",
         "dux-icons-standard",
@@ -283,13 +296,13 @@ transition = [ "fade", "golden", "melt", "stripes", "wipe" ]
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/hrittik/Pictures/Wallpapers/1238641-tokyo-night-night.png"
+    path = "/home/hrittik/Pictures/Wallpapers/a_street_with_buildings_and_power_lines.jpg"
 
     [wallpaper.last]
-    path = "/home/hrittik/Pictures/Wallpapers/1238641-tokyo-night-night.png"
+    path = "/home/hrittik/Pictures/Wallpapers/a_street_with_buildings_and_power_lines.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/hrittik/Pictures/Wallpapers/1238641-tokyo-night-night.png"
+    path = "/home/hrittik/Pictures/Wallpapers/a_street_with_buildings_and_power_lines.jpg"
 
     [[wallpaper.favorite]]
     community_palette = "Shien"
@@ -330,7 +343,7 @@ title_scroll = "on_hover"
     right = "annotate"
 
 [widget.bar]
-color = "#444B6A"
+color = "outline_variant"
 interactive = false
 show_glyph = false
 show_tooltip = false
@@ -393,6 +406,7 @@ type = "spacer"
 capsule = false
 drawer = true
 drawer_background_opacity = 0.03
+glyph_position = "after"
 hide_passive = false
 pinned = [ "ROG Control Center" ]
 

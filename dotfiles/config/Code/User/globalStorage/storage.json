@@ -7,7 +7,7 @@
         "folders": [],
         "emptyWindows": [
             {
-                "backupFolder": "1798863030478"
+                "backupFolder": "1798864381178"
             }
         ]
     },
@@ -15,39 +15,39 @@
     "profileAssociations": {
         "workspaces": {},
         "emptyWindows": {
-            "1798863030478": "__default__profile__"
+            "1798864381178": "__default__profile__"
         }
     },
     "keyboardLayout.waylandKeymap": true,
     "theme": "vs-dark",
-    "themeBackground": "#1f2335",
+    "themeBackground": "#181410",
     "windowSplash": {
         "zoomLevel": 0,
         "baseTheme": "vs-dark",
         "colorInfo": {
-            "foreground": "#a9b1d6",
-            "background": "#1f2335",
-            "editorBackground": "#1f2335",
-            "titleBarBackground": "#1f2335",
-            "titleBarInactiveBackground": "#2c314a",
-            "titleBarBorder": "rgba(100, 107, 149, 0)",
-            "activityBarBackground": "#1f2335",
-            "modernActivityBarBackground": "#1f2335",
-            "modernActivityBarInactiveBackground": "#1f2335",
-            "modernActivityBarBorder": "#3e445f",
-            "modernPanelBorder": "#3e445f",
-            "modernUIShellBackground": "#1f2335",
-            "modernUIInactiveShellBackground": "#2c314a",
-            "sideBarBackground": "#2c314a",
-            "panelBackground": "#1f2335",
-            "editorGroupBorder": "#646b95",
-            "editorBorder": "#3e445f",
-            "surfaceBackground": "#2c314a",
-            "surfaceBorder": "#3e445f",
-            "agentsPanelBackground": "#2c314a",
-            "agentsPanelBorder": "rgba(169, 177, 214, 0.15)",
-            "statusBarBackground": "#2c314a",
-            "statusBarNoFolderBackground": "#1f2335"
+            "foreground": "#e6d8c3",
+            "background": "#181410",
+            "editorBackground": "#181410",
+            "titleBarBackground": "#181410",
+            "titleBarInactiveBackground": "#241e18",
+            "titleBarBorder": "rgba(113, 95, 75, 0)",
+            "activityBarBackground": "#181410",
+            "modernActivityBarBackground": "#181410",
+            "modernActivityBarInactiveBackground": "#181410",
+            "modernActivityBarBorder": "#413931",
+            "modernPanelBorder": "#413931",
+            "modernUIShellBackground": "#181410",
+            "modernUIInactiveShellBackground": "#241e18",
+            "sideBarBackground": "#241e18",
+            "panelBackground": "#181410",
+            "editorGroupBorder": "#715f4b",
+            "editorBorder": "#413931",
+            "surfaceBackground": "#241e18",
+            "surfaceBorder": "#413931",
+            "agentsPanelBackground": "#241e18",
+            "agentsPanelBorder": "rgba(230, 216, 195, 0.15)",
+            "statusBarBackground": "#241e18",
+            "statusBarNoFolderBackground": "#181410"
         },
         "layoutInfo": {
             "sideBarSide": "left",
@@ -80,7 +80,7 @@
     },
     "windowsState": {
         "lastActiveWindow": {
-            "backupPath": "/home/hrittik/.config/Code/Backups/1798863030478",
+            "backupPath": "/home/hrittik/.config/Code/Backups/1798864381178",
             "uiState": {
                 "mode": 1,
                 "x": 0,
@@ -147,6 +147,39 @@
                                 },
                                 {
                                     "id": "vscode.menubar.separator"
+                                },
+                                {
+                                    "id": "openRecentFile",
+                                    "uri": {
+                                        "$mid": 1,
+                                        "external": "file:///home/hrittik/nixos-dotfiles/dotfiles/config/umbriel/seps/appearance.toml",
+                                        "path": "/home/hrittik/nixos-dotfiles/dotfiles/config/umbriel/seps/appearance.toml",
+                                        "scheme": "file"
+                                    },
+                                    "enabled": true,
+                                    "label": "~/nixos-dotfiles/dotfiles/config/umbriel/seps/appearance.toml"
+                                },
+                                {
+                                    "id": "openRecentFile",
+                                    "uri": {
+                                        "$mid": 1,
+                                        "external": "file:///home/hrittik/nixos-dotfiles/dotfiles/config/kitty/kitty.conf",
+                                        "path": "/home/hrittik/nixos-dotfiles/dotfiles/config/kitty/kitty.conf",
+                                        "scheme": "file"
+                                    },
+                                    "enabled": true,
+                                    "label": "~/nixos-dotfiles/dotfiles/config/kitty/kitty.conf"
+                                },
+                                {
+                                    "id": "openRecentFile",
+                                    "uri": {
+                                        "$mid": 1,
+                                        "external": "file:///home/hrittik/.config/autostart/localsend_app.desktop",
+                                        "path": "/home/hrittik/.config/autostart/localsend_app.desktop",
+                                        "scheme": "file"
+                                    },
+                                    "enabled": true,
+                                    "label": "~/.config/autostart/localsend_app.desktop"
                                 },
                                 {
                                     "id": "openRecentFile",
@@ -224,39 +257,6 @@
                                     },
                                     "enabled": true,
                                     "label": "~/nixos-dotfiles/dotfiles/config/fish/config.fish"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/hrittik/nixos-dotfiles/dotfiles/config/kitty/kitty.conf",
-                                        "path": "/home/hrittik/nixos-dotfiles/dotfiles/config/kitty/kitty.conf",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/nixos-dotfiles/dotfiles/config/kitty/kitty.conf"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/hrittik/nixos-dotfiles/hosts/nixos-btw/desktop.nix",
-                                        "path": "/home/hrittik/nixos-dotfiles/hosts/nixos-btw/desktop.nix",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/nixos-dotfiles/hosts/nixos-btw/desktop.nix"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/hrittik/nixos-dotfiles/dotfiles/config/hypr/hyprland.lua",
-                                        "path": "/home/hrittik/nixos-dotfiles/dotfiles/config/hypr/hyprland.lua",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/nixos-dotfiles/dotfiles/config/hypr/hyprland.lua"
                                 },
                                 {
                                     "id": "vscode.menubar.separator"
@@ -954,8 +954,7 @@
                     },
                     {
                         "id": "editor.action.toggleWordWrap",
-                        "label": "&&Word Wrap",
-                        "enabled": false
+                        "label": "&&Word Wrap"
                     }
                 ]
             },
@@ -963,8 +962,7 @@
                 "items": [
                     {
                         "id": "workbench.action.navigateBack",
-                        "label": "&&Back",
-                        "enabled": false
+                        "label": "&&Back"
                     },
                     {
                         "id": "workbench.action.navigateForward",
@@ -973,8 +971,7 @@
                     },
                     {
                         "id": "workbench.action.navigateToLastEditLocation",
-                        "label": "&&Last Edit Location",
-                        "enabled": false
+                        "label": "&&Last Edit Location"
                     },
                     {
                         "id": "vscode.menubar.separator"

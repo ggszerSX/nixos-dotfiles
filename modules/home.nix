@@ -10,6 +10,7 @@ let
     "fish" = "dotfiles/config/fish";
     "waybar" = "dotfiles/config/waybar";
     "noctalia" = "dotfiles/config/noctalia";
+    "Code/User" = "dotfiles/config/Code/User";
   };
 
   stateLinks = {
