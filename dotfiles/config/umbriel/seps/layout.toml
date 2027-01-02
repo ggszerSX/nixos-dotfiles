@@ -15,6 +15,7 @@ bottom = 0
 
 [layout.scrolling]
 default_extent_fraction = 0.5
+# center_focused = "on_overflow"
 center_underfull_strip = true
 
 [layout.dwindle]

@@ -37,7 +37,7 @@ order = [ "topbar" ]
     radius = 0
     scale = 1.0500000081956387
     shadow = false
-    start = [ "ws_open", "workspaces", "bar", "ws_close", "spacer_4", "hostname", "bar", "active_window" ]
+    start = [ "ws_open", "workspaces", "bar", "ws_close", "spacer_4", "bar_2", "bar" ]
     thickness = 24
 
 [battery.device."/org/freedesktop/UPower/devices/mouse_dev_FE_E6_93_34_49_40"]
@@ -183,6 +183,9 @@ temperature_night = 4900
 [notification]
 background_opacity = 0.8999999798834324
 
+[osd]
+background_opacity = 0.9999999776482582
+
 [plugin_settings."noctalia/wallhaven"]
 api_key = "ASeAfGqyQeOcdOPwx52aUhOxITQQ3xFg"
 
@@ -190,7 +193,7 @@ api_key = "ASeAfGqyQeOcdOPwx52aUhOxITQQ3xFg"
 manager_placement = "floating"
 
 [plugins]
-enabled = [ "noctalia/wallhaven", "vn1k/icons" ]
+enabled = [ "noctalia/wallhaven", "vn1k/icons", "tordex/stdout" ]
 
 [shell]
 app_icon_color = "primary"
@@ -265,8 +268,8 @@ enabled = false
 
 [theme]
 builtin = "Noctalia"
-community_palette = "Everforest"
-custom_palette = "Bjork"
+community_palette = "Kemuri"
+custom_palette = "Bjork Material"
 mode = "dark"
 source = "community"
 wallpaper_scheme = "m3-tonal-spot"
@@ -296,13 +299,13 @@ transition = [ "fade", "golden", "melt", "stripes", "wipe" ]
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/hrittik/Pictures/Wallpapers/a_street_with_buildings_and_power_lines.jpg"
+    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9jx2e.png"
 
     [wallpaper.last]
-    path = "/home/hrittik/Pictures/Wallpapers/a_street_with_buildings_and_power_lines.jpg"
+    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9jx2e.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/hrittik/Pictures/Wallpapers/a_street_with_buildings_and_power_lines.jpg"
+    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9jx2e.png"
 
     [[wallpaper.favorite]]
     community_palette = "Shien"
@@ -328,6 +331,12 @@ transition_on_startup = true
     path = "/home/hrittik/Pictures/Wallpapers/wallhaven-5g22q5.png"
     theme_mode = "dark"
 
+    [[wallpaper.favorite]]
+    community_palette = "Kemuri"
+    palette_source = "community"
+    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9jx2e.png"
+    theme_mode = "dark"
+
 [widget.active_window]
 color = "on_surface_variant"
 display = "text_only"
@@ -342,6 +351,10 @@ title_scroll = "on_hover"
     left = "nightlight-toggle"
     right = "annotate"
 
+[widget.audio_visualizer]
+mirrored = false
+show_wave = true
+
 [widget.bar]
 color = "outline_variant"
 interactive = false
@@ -349,6 +362,16 @@ show_glyph = false
 show_tooltip = false
 text = "|"
 type = "text"
+
+[widget.bar_2]
+cmd = "hostname"
+interval = 59
+interval_units = "3600"
+show_glyph = false
+type = "tordex/stdout:bar"
+
+    [widget.bar_2.actions]
+    left = "nightlight-toggle"
 
 [widget.battery]
 color = "#9ECE6A"
@@ -376,13 +399,6 @@ format = "{:%-I:%M:%S}"
 color = "primary"
 enabled = false
 format = "{:%d-%m-%Y}"
-
-[widget.hostname]
-text = "nixos-btw"
-type = "text"
-
-    [widget.hostname.actions]
-    left = "nightlight-toggle"
 
 [widget.network]
 color = "#7AA2F7"

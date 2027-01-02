@@ -7,7 +7,7 @@
         "folders": [],
         "emptyWindows": [
             {
-                "backupFolder": "1798864381178"
+                "backupFolder": "1798871200056"
             }
         ]
     },
@@ -15,39 +15,39 @@
     "profileAssociations": {
         "workspaces": {},
         "emptyWindows": {
-            "1798864381178": "__default__profile__"
+            "1798871200056": "__default__profile__"
         }
     },
     "keyboardLayout.waylandKeymap": true,
     "theme": "vs-dark",
-    "themeBackground": "#181410",
+    "themeBackground": "#232a2e",
     "windowSplash": {
         "zoomLevel": 0,
         "baseTheme": "vs-dark",
         "colorInfo": {
-            "foreground": "#e6d8c3",
-            "background": "#181410",
-            "editorBackground": "#181410",
-            "titleBarBackground": "#181410",
-            "titleBarInactiveBackground": "#241e18",
-            "titleBarBorder": "rgba(113, 95, 75, 0)",
-            "activityBarBackground": "#181410",
-            "modernActivityBarBackground": "#181410",
-            "modernActivityBarInactiveBackground": "#181410",
-            "modernActivityBarBorder": "#413931",
-            "modernPanelBorder": "#413931",
-            "modernUIShellBackground": "#181410",
-            "modernUIInactiveShellBackground": "#241e18",
-            "sideBarBackground": "#241e18",
-            "panelBackground": "#181410",
-            "editorGroupBorder": "#715f4b",
-            "editorBorder": "#413931",
-            "surfaceBackground": "#241e18",
-            "surfaceBorder": "#413931",
-            "agentsPanelBackground": "#241e18",
-            "agentsPanelBorder": "rgba(230, 216, 195, 0.15)",
-            "statusBarBackground": "#241e18",
-            "statusBarNoFolderBackground": "#181410"
+            "foreground": "#859289",
+            "background": "#232a2e",
+            "editorBackground": "#232a2e",
+            "titleBarBackground": "#232a2e",
+            "titleBarInactiveBackground": "#2d353b",
+            "titleBarBorder": "rgba(122, 132, 120, 0)",
+            "activityBarBackground": "#232a2e",
+            "modernActivityBarBackground": "#232a2e",
+            "modernActivityBarInactiveBackground": "#232a2e",
+            "modernActivityBarBorder": "#3a4246",
+            "modernPanelBorder": "#3a4246",
+            "modernUIShellBackground": "#232a2e",
+            "modernUIInactiveShellBackground": "#2d353b",
+            "sideBarBackground": "#2d353b",
+            "panelBackground": "#232a2e",
+            "editorGroupBorder": "#7a8478",
+            "editorBorder": "#3a4246",
+            "surfaceBackground": "#2d353b",
+            "surfaceBorder": "#3a4246",
+            "agentsPanelBackground": "#2d353b",
+            "agentsPanelBorder": "rgba(133, 146, 137, 0.15)",
+            "statusBarBackground": "#2d353b",
+            "statusBarNoFolderBackground": "#232a2e"
         },
         "layoutInfo": {
             "sideBarSide": "left",
@@ -80,7 +80,7 @@
     },
     "windowsState": {
         "lastActiveWindow": {
-            "backupPath": "/home/hrittik/.config/Code/Backups/1798864381178",
+            "backupPath": "/home/hrittik/.config/Code/Backups/1798871200056",
             "uiState": {
                 "mode": 1,
                 "x": 0,
@@ -152,6 +152,39 @@
                                     "id": "openRecentFile",
                                     "uri": {
                                         "$mid": 1,
+                                        "external": "file:///home/hrittik/.config/umbriel/config.toml",
+                                        "path": "/home/hrittik/.config/umbriel/config.toml",
+                                        "scheme": "file"
+                                    },
+                                    "enabled": true,
+                                    "label": "~/.config/umbriel/config.toml"
+                                },
+                                {
+                                    "id": "openRecentFile",
+                                    "uri": {
+                                        "$mid": 1,
+                                        "external": "file:///home/hrittik/nixos-dotfiles/modules/home.nix",
+                                        "path": "/home/hrittik/nixos-dotfiles/modules/home.nix",
+                                        "scheme": "file"
+                                    },
+                                    "enabled": true,
+                                    "label": "~/nixos-dotfiles/modules/home.nix"
+                                },
+                                {
+                                    "id": "openRecentFile",
+                                    "uri": {
+                                        "$mid": 1,
+                                        "external": "file:///home/hrittik/.config/rog/rog-control-center.cfg",
+                                        "path": "/home/hrittik/.config/rog/rog-control-center.cfg",
+                                        "scheme": "file"
+                                    },
+                                    "enabled": true,
+                                    "label": "~/.config/rog/rog-control-center.cfg"
+                                },
+                                {
+                                    "id": "openRecentFile",
+                                    "uri": {
+                                        "$mid": 1,
                                         "external": "file:///home/hrittik/nixos-dotfiles/dotfiles/config/umbriel/seps/appearance.toml",
                                         "path": "/home/hrittik/nixos-dotfiles/dotfiles/config/umbriel/seps/appearance.toml",
                                         "scheme": "file"
@@ -196,17 +229,6 @@
                                     "id": "openRecentFile",
                                     "uri": {
                                         "$mid": 1,
-                                        "external": "file:///home/hrittik/nixos-dotfiles/modules/home.nix",
-                                        "path": "/home/hrittik/nixos-dotfiles/modules/home.nix",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/nixos-dotfiles/modules/home.nix"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
                                         "external": "file:///home/hrittik/.config/xdg-desktop-portal/portals.conf",
                                         "path": "/home/hrittik/.config/xdg-desktop-portal/portals.conf",
                                         "scheme": "file"
@@ -229,34 +251,12 @@
                                     "id": "openRecentFile",
                                     "uri": {
                                         "$mid": 1,
-                                        "external": "file:///home/hrittik/.config/umbriel/config.toml",
-                                        "path": "/home/hrittik/.config/umbriel/config.toml",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/.config/umbriel/config.toml"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
                                         "external": "file:///home/hrittik/nixos-dotfiles/hosts/nixos-btw/configuration.nix",
                                         "path": "/home/hrittik/nixos-dotfiles/hosts/nixos-btw/configuration.nix",
                                         "scheme": "file"
                                     },
                                     "enabled": true,
                                     "label": "~/nixos-dotfiles/hosts/nixos-btw/configuration.nix"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/hrittik/nixos-dotfiles/dotfiles/config/fish/config.fish",
-                                        "path": "/home/hrittik/nixos-dotfiles/dotfiles/config/fish/config.fish",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/nixos-dotfiles/dotfiles/config/fish/config.fish"
                                 },
                                 {
                                     "id": "vscode.menubar.separator"
@@ -314,13 +314,6 @@
                         "label": "Share",
                         "submenu": {
                             "items": [
-                                {
-                                    "id": "github.copyVscodeDevLinkFile",
-                                    "label": "Copy vscode.dev Link"
-                                },
-                                {
-                                    "id": "vscode.menubar.separator"
-                                },
                                 {
                                     "id": "workbench.profiles.actions.exportProfile",
                                     "label": "Export Profile (Default)..."

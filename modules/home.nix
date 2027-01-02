@@ -11,6 +11,7 @@ let
     "waybar" = "dotfiles/config/waybar";
     "noctalia" = "dotfiles/config/noctalia";
     "Code/User" = "dotfiles/config/Code/User";
+    "rog" = "dotfiles/config/rog";
   };
 
   stateLinks = {
