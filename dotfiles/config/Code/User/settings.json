@@ -1,0 +1,22 @@
+{
+    "window.menuBarVisibility": "hidden",
+    "workbench.browser.showInTitleBar": false,
+    "window.commandCenter": false,
+    "chat.titleBar.signIn.enabled": false,
+    "workbench.layoutControl.enabled": false,
+    "chat.titleBar.openInAgentsWindow.enabled": false,
+    "window.customTitleBarVisibility": "never",
+    "window.titleBarStyle": "native",
+    "window.menuStyle": "native",
+    "security.workspace.trust.banner": "never",
+    "security.workspace.trust.enabled": false,
+    "editor.minimap.enabled": false,
+    "workbench.activityBar.location": "hidden",
+    "workbench.statusBar.visible": false,
+    "workbench.colorTheme": "NoctaliaTheme",
+    "workbench.productIconTheme": "material-product-icons",
+    "editor.smoothScrolling": true,
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.cursorBlinking": "expand",
+    "workbench.startupEditor": "none"
+}
