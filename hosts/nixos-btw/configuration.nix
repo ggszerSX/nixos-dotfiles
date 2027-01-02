@@ -4,9 +4,25 @@
   imports = [ /etc/nixos/hardware-configuration.nix inputs.umbriel.nixosModules.default ];
 
   # Bootloader & Kernel
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # boot.loader.systemd-boot.enable = true;
+  # boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.limine = {
+    enable = true;
+    efiSupport = true;
+    maxGenerations = 10;
+    style = {
+      wallpapers = [ "/home/hrittik/nixos-dotfiles/dotfiles/boot/1993410.png" ];
+      backdrop = "1e1e2e";
+      graphicalTerminal = {
+        palette = "45475a;f38ba8;a6e3a1;f9e2af;89b4fa;f5c2e7;94e2d5;cdd6f4";
+        brightPalette = "585b70;f38ba8;a6e3a1;f9e2af;89b4fa;f5c2e7;94e2d5;cdd6f4";
+        foreground = "cdd6f4";
+        brightForeground = "cdd6f4";
+        background = "991e1e2e";
+        brightBackground = "991e1e2e";
+      };
+    };
+  };   
 
   # Networking
   networking.hostName = "nixos-btw";
@@ -29,6 +45,19 @@
   services.getty.autologinUser = "hrittik";   
   programs.umbriel.enable = true;
   # programs.firefox.enable = true;
+
+    # Printing
+  services.printing = {
+    enable = true;
+    drivers = [ pkgs.hplip ];
+  };
+
+  # For wireless discovery (if printer is on Wi-Fi)
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };   
 
   # services.xserver.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
