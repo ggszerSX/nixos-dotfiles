@@ -245,7 +245,7 @@ time_format = "{:%I:%M}"
     wallpaper_show_names = false
 
     [shell.screen_corners]
-    size = 1
+    size = 55
 
     [shell.screenshot]
     confirm_region = true
