@@ -6,4 +6,4 @@ applied_builtin_ids = "btop ghostty gtk3 gtk4 kcolorscheme kitty luciole qt umbr
 applied_community_ids = "discord dux-icons-standard fastfetch heroiclauncher inkscape konsole lazyvim neovim obs papirus-icons prismlauncher rofi sonora vscode"
 
 [wallpaper_panel]
-sort = "date_desc"
+sort = "random"

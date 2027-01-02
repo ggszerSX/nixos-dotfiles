@@ -7,7 +7,7 @@
         "folders": [],
         "emptyWindows": [
             {
-                "backupFolder": "1798871200056"
+                "backupFolder": "1798889593415"
             }
         ]
     },
@@ -15,39 +15,40 @@
     "profileAssociations": {
         "workspaces": {},
         "emptyWindows": {
-            "1798871200056": "__default__profile__"
+            "1798888521507": "__default__profile__",
+            "1798889593415": "__default__profile__"
         }
     },
     "keyboardLayout.waylandKeymap": true,
     "theme": "vs-dark",
-    "themeBackground": "#232a2e",
+    "themeBackground": "#101417",
     "windowSplash": {
         "zoomLevel": 0,
         "baseTheme": "vs-dark",
         "colorInfo": {
-            "foreground": "#859289",
-            "background": "#232a2e",
-            "editorBackground": "#232a2e",
-            "titleBarBackground": "#232a2e",
-            "titleBarInactiveBackground": "#2d353b",
-            "titleBarBorder": "rgba(122, 132, 120, 0)",
-            "activityBarBackground": "#232a2e",
-            "modernActivityBarBackground": "#232a2e",
-            "modernActivityBarInactiveBackground": "#232a2e",
-            "modernActivityBarBorder": "#3a4246",
-            "modernPanelBorder": "#3a4246",
-            "modernUIShellBackground": "#232a2e",
-            "modernUIInactiveShellBackground": "#2d353b",
-            "sideBarBackground": "#2d353b",
-            "panelBackground": "#232a2e",
-            "editorGroupBorder": "#7a8478",
-            "editorBorder": "#3a4246",
-            "surfaceBackground": "#2d353b",
-            "surfaceBorder": "#3a4246",
-            "agentsPanelBackground": "#2d353b",
-            "agentsPanelBorder": "rgba(133, 146, 137, 0.15)",
-            "statusBarBackground": "#2d353b",
-            "statusBarNoFolderBackground": "#232a2e"
+            "foreground": "#e0e3e8",
+            "background": "#101417",
+            "editorBackground": "#101417",
+            "titleBarBackground": "#101417",
+            "titleBarInactiveBackground": "#1c2024",
+            "titleBarBorder": "rgba(92, 98, 105, 0)",
+            "activityBarBackground": "#101417",
+            "modernActivityBarBackground": "#101417",
+            "modernActivityBarInactiveBackground": "#101417",
+            "modernActivityBarBorder": "#393d41",
+            "modernPanelBorder": "#393d41",
+            "modernUIShellBackground": "#101417",
+            "modernUIInactiveShellBackground": "#1c2024",
+            "sideBarBackground": "#1c2024",
+            "panelBackground": "#101417",
+            "editorGroupBorder": "#5c6269",
+            "editorBorder": "#393d41",
+            "surfaceBackground": "#1c2024",
+            "surfaceBorder": "#393d41",
+            "agentsPanelBackground": "#1c2024",
+            "agentsPanelBorder": "rgba(224, 227, 232, 0.15)",
+            "statusBarBackground": "#1c2024",
+            "statusBarNoFolderBackground": "#101417"
         },
         "layoutInfo": {
             "sideBarSide": "left",
@@ -80,7 +81,7 @@
     },
     "windowsState": {
         "lastActiveWindow": {
-            "backupPath": "/home/hrittik/.config/Code/Backups/1798871200056",
+            "backupPath": "/home/hrittik/.config/Code/Backups/1798889593415",
             "uiState": {
                 "mode": 1,
                 "x": 0,
@@ -147,6 +148,17 @@
                                 },
                                 {
                                     "id": "vscode.menubar.separator"
+                                },
+                                {
+                                    "id": "openRecentFile",
+                                    "uri": {
+                                        "$mid": 1,
+                                        "external": "file:///home/hrittik/nixos-dotfiles/hosts/nixos-btw/configuration.nix",
+                                        "path": "/home/hrittik/nixos-dotfiles/hosts/nixos-btw/configuration.nix",
+                                        "scheme": "file"
+                                    },
+                                    "enabled": true,
+                                    "label": "~/nixos-dotfiles/hosts/nixos-btw/configuration.nix"
                                 },
                                 {
                                     "id": "openRecentFile",
@@ -248,17 +260,6 @@
                                     "label": "~/Downloads/dotfiles-main/dotfiles-main/umbriel/cfg/keybinds.toml"
                                 },
                                 {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/hrittik/nixos-dotfiles/hosts/nixos-btw/configuration.nix",
-                                        "path": "/home/hrittik/nixos-dotfiles/hosts/nixos-btw/configuration.nix",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/nixos-dotfiles/hosts/nixos-btw/configuration.nix"
-                                },
-                                {
                                     "id": "vscode.menubar.separator"
                                 },
                                 {
@@ -295,11 +296,13 @@
                     },
                     {
                         "id": "workbench.action.files.save",
-                        "label": "&&Save"
+                        "label": "&&Save",
+                        "enabled": false
                     },
                     {
                         "id": "workbench.action.files.saveAs",
-                        "label": "Save &&As..."
+                        "label": "Save &&As...",
+                        "enabled": false
                     },
                     {
                         "id": "saveAll",
@@ -342,20 +345,12 @@
                                     "label": "&&Settings"
                                 },
                                 {
-                                    "id": "workbench.view.extensions",
-                                    "label": "&&Extensions"
-                                },
-                                {
                                     "id": "workbench.action.openGlobalKeybindings",
                                     "label": "Keyboard Shortcuts"
                                 },
                                 {
                                     "id": "workbench.action.openSnippets",
                                     "label": "Configure Snippets"
-                                },
-                                {
-                                    "id": "workbench.action.tasks.openUserTasks",
-                                    "label": "Tasks"
                                 },
                                 {
                                     "id": "submenuitem.ThemesSubMenu",
@@ -381,13 +376,6 @@
                                     "id": "vscode.menubar.separator"
                                 },
                                 {
-                                    "id": "workbench.userDataSync.actions.turnOn",
-                                    "label": "Backup and Sync Settings..."
-                                },
-                                {
-                                    "id": "vscode.menubar.separator"
-                                },
-                                {
                                     "id": "settings.filterByOnline",
                                     "label": "&&Online Services Settings"
                                 }
@@ -399,11 +387,13 @@
                     },
                     {
                         "id": "workbench.action.files.revert",
-                        "label": "Re&&vert File"
+                        "label": "Re&&vert File",
+                        "enabled": false
                     },
                     {
                         "id": "workbench.action.closeActiveEditor",
-                        "label": "&&Close Editor"
+                        "label": "&&Close Editor",
+                        "enabled": false
                     },
                     {
                         "id": "workbench.action.closeWindow",
@@ -448,11 +438,13 @@
                     },
                     {
                         "id": "actions.find",
-                        "label": "&&Find"
+                        "label": "&&Find",
+                        "enabled": false
                     },
                     {
                         "id": "editor.action.startFindReplaceAction",
-                        "label": "&&Replace"
+                        "label": "&&Replace",
+                        "enabled": false
                     },
                     {
                         "id": "vscode.menubar.separator"
@@ -548,10 +540,6 @@
                     },
                     {
                         "id": "vscode.menubar.separator"
-                    },
-                    {
-                        "id": "workbench.action.toggleMultiCursorModifier",
-                        "label": "Switch to Ctrl+Click for Multi-Cursor"
                     },
                     {
                         "id": "editor.action.toggleColumnSelection",
@@ -935,10 +923,6 @@
                         "label": "&&Output"
                     },
                     {
-                        "id": "workbench.debug.action.toggleRepl",
-                        "label": "De&&bug Console"
-                    },
-                    {
                         "id": "workbench.action.terminal.toggleTerminal",
                         "label": "&&Terminal"
                     },
@@ -947,7 +931,8 @@
                     },
                     {
                         "id": "editor.action.toggleWordWrap",
-                        "label": "&&Word Wrap"
+                        "label": "&&Word Wrap",
+                        "enabled": false
                     }
                 ]
             },
@@ -955,7 +940,8 @@
                 "items": [
                     {
                         "id": "workbench.action.navigateBack",
-                        "label": "&&Back"
+                        "label": "&&Back",
+                        "enabled": false
                     },
                     {
                         "id": "workbench.action.navigateForward",
@@ -964,7 +950,8 @@
                     },
                     {
                         "id": "workbench.action.navigateToLastEditLocation",
-                        "label": "&&Last Edit Location"
+                        "label": "&&Last Edit Location",
+                        "enabled": false
                     },
                     {
                         "id": "vscode.menubar.separator"
@@ -1161,116 +1148,6 @@
             "Run": {
                 "items": [
                     {
-                        "id": "workbench.action.debug.start",
-                        "label": "&&Start Debugging"
-                    },
-                    {
-                        "id": "workbench.action.debug.run",
-                        "label": "Run &&Without Debugging"
-                    },
-                    {
-                        "id": "workbench.action.debug.stop",
-                        "label": "&&Stop Debugging",
-                        "enabled": false
-                    },
-                    {
-                        "id": "workbench.action.debug.restart",
-                        "label": "&&Restart Debugging",
-                        "enabled": false
-                    },
-                    {
-                        "id": "vscode.menubar.separator"
-                    },
-                    {
-                        "id": "workbench.action.debug.configure",
-                        "label": "Open &&Configurations",
-                        "enabled": false
-                    },
-                    {
-                        "id": "debug.addConfiguration",
-                        "label": "A&&dd Configuration..."
-                    },
-                    {
-                        "id": "vscode.menubar.separator"
-                    },
-                    {
-                        "id": "workbench.action.debug.stepOver",
-                        "label": "Step &&Over",
-                        "enabled": false
-                    },
-                    {
-                        "id": "workbench.action.debug.stepInto",
-                        "label": "Step &&Into",
-                        "enabled": false
-                    },
-                    {
-                        "id": "workbench.action.debug.stepOut",
-                        "label": "Step O&&ut",
-                        "enabled": false
-                    },
-                    {
-                        "id": "workbench.action.debug.continue",
-                        "label": "&&Continue",
-                        "enabled": false
-                    },
-                    {
-                        "id": "vscode.menubar.separator"
-                    },
-                    {
-                        "id": "editor.debug.action.toggleBreakpoint",
-                        "label": "Toggle &&Breakpoint"
-                    },
-                    {
-                        "id": "submenuitem.MenubarNewBreakpointMenu",
-                        "label": "&&New Breakpoint",
-                        "submenu": {
-                            "items": [
-                                {
-                                    "id": "editor.debug.action.conditionalBreakpoint",
-                                    "label": "&&Conditional Breakpoint..."
-                                },
-                                {
-                                    "id": "editor.debug.action.editBreakpoint",
-                                    "label": "&&Edit Breakpoint"
-                                },
-                                {
-                                    "id": "editor.debug.action.toggleInlineBreakpoint",
-                                    "label": "Inline Breakp&&oint"
-                                },
-                                {
-                                    "id": "workbench.debug.viewlet.action.addFunctionBreakpointAction",
-                                    "label": "&&Function Breakpoint..."
-                                },
-                                {
-                                    "id": "editor.debug.action.addLogPoint",
-                                    "label": "&&Logpoint..."
-                                },
-                                {
-                                    "id": "editor.debug.action.triggerByBreakpoint",
-                                    "label": "&&Triggered Breakpoint..."
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        "id": "vscode.menubar.separator"
-                    },
-                    {
-                        "id": "workbench.debug.viewlet.action.enableAllBreakpoints",
-                        "label": "&&Enable All Breakpoints"
-                    },
-                    {
-                        "id": "workbench.debug.viewlet.action.disableAllBreakpoints",
-                        "label": "Disable A&&ll Breakpoints"
-                    },
-                    {
-                        "id": "workbench.debug.viewlet.action.removeAllBreakpoints",
-                        "label": "Remove &&All Breakpoints"
-                    },
-                    {
-                        "id": "vscode.menubar.separator"
-                    },
-                    {
                         "id": "debug.installAdditionalDebuggers",
                         "label": "&&Install Additional Debuggers..."
                     }
@@ -1281,64 +1158,6 @@
                     {
                         "id": "workbench.action.terminal.new",
                         "label": "&&New Terminal"
-                    },
-                    {
-                        "id": "workbench.action.terminal.split",
-                        "label": "&&Split Terminal",
-                        "enabled": false
-                    },
-                    {
-                        "id": "workbench.action.terminal.newInNewWindow",
-                        "label": "New Terminal &&Window",
-                        "enabled": false
-                    },
-                    {
-                        "id": "vscode.menubar.separator"
-                    },
-                    {
-                        "id": "workbench.action.tasks.runTask",
-                        "label": "&&Run Task..."
-                    },
-                    {
-                        "id": "workbench.action.tasks.build",
-                        "label": "Run &&Build Task..."
-                    },
-                    {
-                        "id": "workbench.action.terminal.runActiveFile",
-                        "label": "Run &&Active File"
-                    },
-                    {
-                        "id": "workbench.action.terminal.runSelectedText",
-                        "label": "Run &&Selected Text"
-                    },
-                    {
-                        "id": "vscode.menubar.separator"
-                    },
-                    {
-                        "id": "workbench.action.tasks.showTasks",
-                        "label": "Show Runnin&&g Tasks...",
-                        "enabled": false
-                    },
-                    {
-                        "id": "workbench.action.tasks.restartTask",
-                        "label": "R&&estart Running Task...",
-                        "enabled": false
-                    },
-                    {
-                        "id": "workbench.action.tasks.terminate",
-                        "label": "&&Terminate Task...",
-                        "enabled": false
-                    },
-                    {
-                        "id": "vscode.menubar.separator"
-                    },
-                    {
-                        "id": "workbench.action.tasks.configureTaskRunner",
-                        "label": "&&Configure Tasks..."
-                    },
-                    {
-                        "id": "workbench.action.tasks.configureDefaultBuildTask",
-                        "label": "Configure De&&fault Build Task..."
                     }
                 ]
             },
@@ -1401,10 +1220,6 @@
                     {
                         "id": "workbench.action.openRequestFeatureUrl",
                         "label": "&&Search Feature Requests"
-                    },
-                    {
-                        "id": "workbench.action.openIssueReporter",
-                        "label": "Report &&Issue"
                     },
                     {
                         "id": "vscode.menubar.separator"
@@ -1480,10 +1295,6 @@
                 "label": "Ctrl+,",
                 "isNative": false,
                 "userSettingsLabel": "ctrl+,"
-            },
-            "workbench.view.extensions": {
-                "label": "Ctrl+Shift+X",
-                "userSettingsLabel": "ctrl+shift+x"
             },
             "workbench.action.openGlobalKeybindings": {
                 "label": "Ctrl+K Ctrl+S",
@@ -1679,6 +1490,10 @@
                 "label": "Ctrl+Shift+D",
                 "userSettingsLabel": "ctrl+shift+d"
             },
+            "workbench.view.extensions": {
+                "label": "Ctrl+Shift+X",
+                "userSettingsLabel": "ctrl+shift+x"
+            },
             "workbench.panel.chat": {
                 "label": "Ctrl+Alt+I",
                 "userSettingsLabel": "ctrl+alt+i"
@@ -1696,10 +1511,6 @@
                 "label": "Ctrl+K Ctrl+H",
                 "isNative": false,
                 "userSettingsLabel": "ctrl+k ctrl+h"
-            },
-            "workbench.debug.action.toggleRepl": {
-                "label": "Ctrl+Shift+Y",
-                "userSettingsLabel": "ctrl+shift+y"
             },
             "workbench.action.terminal.toggleTerminal": {
                 "label": "Ctrl+`",
@@ -1832,63 +1643,10 @@
                 "label": "Shift+Alt+F3",
                 "userSettingsLabel": "shift+alt+f3"
             },
-            "workbench.action.debug.start": {
-                "label": "F5",
-                "userSettingsLabel": "f5"
-            },
-            "workbench.action.debug.run": {
-                "label": "Ctrl+F5",
-                "userSettingsLabel": "ctrl+f5"
-            },
-            "workbench.action.debug.stop": {
-                "label": "Shift+F5",
-                "userSettingsLabel": "shift+f5"
-            },
-            "workbench.action.debug.restart": {
-                "label": "Ctrl+Shift+F5",
-                "userSettingsLabel": "ctrl+shift+f5"
-            },
-            "workbench.action.debug.stepOver": {
-                "label": "F10",
-                "userSettingsLabel": "f10"
-            },
-            "workbench.action.debug.stepInto": {
-                "label": "F11",
-                "userSettingsLabel": "f11"
-            },
-            "workbench.action.debug.stepOut": {
-                "label": "Shift+F11",
-                "userSettingsLabel": "shift+f11"
-            },
-            "workbench.action.debug.continue": {
-                "label": "F5",
-                "userSettingsLabel": "f5"
-            },
-            "editor.debug.action.toggleBreakpoint": {
-                "label": "F9",
-                "userSettingsLabel": "f9"
-            },
-            "editor.debug.action.toggleInlineBreakpoint": {
-                "label": "Shift+F9",
-                "userSettingsLabel": "shift+f9"
-            },
             "workbench.action.terminal.new": {
                 "label": "Ctrl+Shift+`",
                 "isNative": false,
                 "userSettingsLabel": "ctrl+shift+`"
-            },
-            "workbench.action.terminal.split": {
-                "label": "Ctrl+Shift+5",
-                "userSettingsLabel": "ctrl+shift+5"
-            },
-            "workbench.action.terminal.newInNewWindow": {
-                "label": "Ctrl+Shift+Alt+`",
-                "isNative": false,
-                "userSettingsLabel": "ctrl+shift+alt+`"
-            },
-            "workbench.action.tasks.build": {
-                "label": "Ctrl+Shift+B",
-                "userSettingsLabel": "ctrl+shift+b"
             },
             "workbench.action.keybindingsReference": {
                 "label": "Ctrl+K Ctrl+R",

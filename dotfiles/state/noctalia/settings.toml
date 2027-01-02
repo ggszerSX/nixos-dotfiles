@@ -268,10 +268,10 @@ enabled = false
 
 [theme]
 builtin = "Noctalia"
-community_palette = "Kemuri"
-custom_palette = "Bjork Material"
+community_palette = "Tokyo Night Moon"
+custom_palette = "wallhaven-e8pelo-ts"
 mode = "dark"
-source = "community"
+source = "custom"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
@@ -299,13 +299,13 @@ transition = [ "fade", "golden", "melt", "stripes", "wipe" ]
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9jx2e.png"
+    path = "/home/hrittik/Pictures/Wallpapers/1238641-tokyo-night-night.png"
 
     [wallpaper.last]
-    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9jx2e.png"
+    path = "/home/hrittik/Pictures/Wallpapers/1238641-tokyo-night-night.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9jx2e.png"
+    path = "/home/hrittik/Pictures/Wallpapers/1238641-tokyo-night-night.png"
 
     [[wallpaper.favorite]]
     community_palette = "Shien"
@@ -335,6 +335,12 @@ transition_on_startup = true
     community_palette = "Kemuri"
     palette_source = "community"
     path = "/home/hrittik/Pictures/Wallpapers/wallhaven-p9jx2e.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Tokyo Night Moon"
+    palette_source = "community"
+    path = "/home/hrittik/Pictures/Wallpapers/1238641-tokyo-night-night.png"
     theme_mode = "dark"
 
 [widget.active_window]
